@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Efendy Bilardo menü, konsept by rslvssay</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2a0810">
+<meta name="theme-color" content="#0b0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ox:#3a0c14;--oxd:#24080d;--brass:#c9a35b;--brassl:#e7cf9a;--ivory:#fbf3e4;--slate:#3b5068;--red:#b3202c;--yel:#e8b923;
+:root{--ox:#151313;--oxd:#0b0a0a;--brass:#b89a5e;--brassl:#d9c08a;--ivory:#efe7d8;--slate:#3b5068;--red:#b3202c;--yel:#e8b923;
  --serif:'Gloock',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--oxd);overflow-x:clip}
 body{background:var(--oxd);color:var(--ivory);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--brassl);outline-offset:3px;border-radius:10px}
-.ribbon{font-size:12px;text-align:center;padding:6px 14px;color:#d9c39a;background:#1a0509}
+.ribbon{font-size:12px;text-align:center;padding:6px 14px;color:#a89a84;background:#070606}
 /* ---------- the stage: the table is the page ---------- */
 .stage{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0 18px;
- background:radial-gradient(ellipse at 50% 8%,#6a1a28,#3a0c14 45%,#24080d 85%)}
-.lampglow{position:absolute;left:50%;top:-40px;width:120vw;height:70svh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,222,150,.20),transparent 60%);pointer-events:none}
+ background:radial-gradient(ellipse at 50% 6%,#2a2623,#141212 45%,#0b0a0a 85%)}
+.lampglow{position:absolute;left:50%;top:-40px;width:120vw;height:70svh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,226,170,.10),transparent 60%);pointer-events:none}
 .table{position:relative;width:min(90vw,430px);aspect-ratio:1/1.48;max-height:calc(100svh - 190px);max-width:calc((100svh - 190px)/1.48);border-radius:26px;padding:6.5%;
- background:linear-gradient(160deg,#6b2c18,#3f170c);box-shadow:0 30px 50px -20px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.08)}
-.table:before{content:"";position:absolute;inset:4.2%;border-radius:16px;background:#26374a}
+ background:linear-gradient(160deg,#2b1c14,#120b07);box-shadow:0 30px 50px -20px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.08)}
+.table:before{content:"";position:absolute;inset:4.2%;border-radius:16px;background:#14221c}
 .cloth{position:relative;width:100%;height:100%;border-radius:8px;overflow:visible;
- background:radial-gradient(ellipse at 50% 30%,#5d7893,#3b5068 60%,#2c3c50)}
+ background:radial-gradient(ellipse at 50% 32%,#2f5246,#1d362e 58%,#12231d)}
 .cloth:after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:.25;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
 .dia{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--brassl);opacity:.8}
 svg.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -38,90 +38,95 @@ svg.trail path{fill:none;stroke:var(--brassl);stroke-width:2;stroke-linecap:roun
 .ball.on{transform:scale(1)}
 .ball.knock{animation:knock .45s ease}
 @keyframes knock{30%{transform:translate(var(--kx),var(--ky)) scale(1)}}
-.ball em{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#fbf3e4;color:#141414;font:700 13px/1 var(--sans);font-style:normal;display:grid;place-items:center}
+.pocket{position:absolute;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;z-index:1;
+ background:radial-gradient(circle at 50% 45%,#000 55%,#1a0f0b 70%,#3a2214 100%);box-shadow:inset 0 3px 6px rgba(0,0,0,.9)}
+canvas.brk{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .6s}
+.ball{z-index:3}.cue{z-index:4}
+.ball.sink{transition:left .45s cubic-bezier(.3,.6,.4,1),top .45s cubic-bezier(.3,.6,.4,1),transform .45s ease-in,opacity .45s ease-in;transform:scale(.45)!important;opacity:0}
+.ball em{position:absolute;left:50%;top:50%;width:48%;height:48%;margin:-24% 0 0 -24%;border-radius:50%;background:#fbf3e4;color:#141414;font:700 12px/1 var(--sans);font-style:normal;display:grid;place-items:center}
 .ball span{position:absolute;left:50%;top:108%;transform:translateX(-50%);white-space:nowrap;font:600 13px/1 var(--sans);color:var(--ivory);
- background:rgba(36,8,13,.72);padding:5px 9px;border-radius:999px;opacity:0;transition:opacity .5s .2s}
+ background:rgba(8,7,7,.74);padding:5px 9px;border-radius:999px;opacity:0;transition:opacity .5s .2s}
 .ball.on span{opacity:1}
 .cue{position:absolute;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle at 34% 28%,#fff,#efe7d4 45%,#cfc3a6);box-shadow:0 8px 10px -6px rgba(0,0,0,.6),0 0 18px rgba(255,230,170,.25)}
 /* things on the rails, not in a header */
 .plate{position:absolute;left:50%;top:1.2%;transform:translateX(-50%);z-index:3;padding:4px 16px 5px;border-radius:6px;
- background:linear-gradient(180deg,#e7cf9a,#b48d45);color:#2a1417;font:400 21px/1 var(--serif);letter-spacing:.02em;box-shadow:0 3px 0 #7a5a24}
+ background:linear-gradient(180deg,#d9c08a,#9c7f45);color:#151313;font:400 21px/1 var(--serif);letter-spacing:.02em;box-shadow:0 3px 0 #5e4a24}
 .plate small{font:700 9px/1 var(--sans);letter-spacing:.18em;margin-left:6px}
-.chalk{position:absolute;left:4%;bottom:.9%;z-index:3;display:flex;gap:6px}
-.chalk button{width:34px;height:30px;border-radius:5px;background:#3b6fa8;color:#eaf2fb;font:700 12px/1 var(--sans);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 2px 0 #1f3e63}
-.chalk button[aria-pressed=true]{background:#e7f0fa;color:#1f3e63}
-.rack{position:absolute;right:4%;bottom:.6%;z-index:3;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:999px;background:rgba(36,8,13,.75)}
-.wire{position:relative;width:86px;height:12px;border-top:1px solid #8a6a2c;margin-top:6px}
+.chalk{position:absolute;left:13%;bottom:.9%;z-index:3;display:flex;gap:6px}
+.chalk button{width:34px;height:30px;border-radius:5px;background:#2c4a6e;color:#dfe8f2;font:700 12px/1 var(--sans);box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),0 2px 0 #142a42}
+.chalk button[aria-pressed=true]{background:#dfe8f2;color:#142a42}
+.rack{position:absolute;right:13%;bottom:.6%;z-index:3;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:999px;background:rgba(8,7,7,.8)}
+.wire{position:relative;width:74px;height:12px;border-top:1px solid #8a6a2c;margin-top:6px}
 .wire i{position:absolute;top:-6px;width:11px;height:11px;border-radius:50%;background:#e7cf9a;transition:left .4s var(--ease)}
 .rack b{font:700 14px/1 var(--sans);color:var(--brassl);min-width:12px}
-.hint{text-align:center;font-size:14px;color:#d9c39a;padding:0 24px}
+.hint{text-align:center;font-size:14px;color:#a89a84;padding:0 24px}
 /* ---------- the cue at the bottom of the screen ---------- */
 .cuebar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(12px + env(safe-area-inset-bottom));
- background:linear-gradient(180deg,rgba(36,8,13,0),rgba(36,8,13,.95) 35%)}
+ background:linear-gradient(180deg,rgba(11,10,10,0),rgba(11,10,10,.96) 35%)}
 .cuebtn{position:relative;display:block;width:100%;max-width:520px;margin:0 auto;height:54px;touch-action:none;user-select:none}
 .stick{position:absolute;left:16px;right:16px;top:22px;height:10px;border-radius:6px;transform:translateX(var(--pull,0px));transition:transform .25s var(--ease);
  background:linear-gradient(90deg,#1d0d08 0 26%,var(--brass) 26% 27.5%,#e7cf9a 27.5% 97%,#7fb6e6 97%)}
 .cuebtn.drag .stick{transition:none}
-.cuebtn em{position:absolute;left:0;right:0;top:0;font:600 13px/1 var(--sans);font-style:normal;color:#e6d3a8;text-align:center}
+.cuebtn em{position:absolute;left:0;right:0;top:0;font:600 13px/1 var(--sans);font-style:normal;color:#cdbb95;text-align:center}
 .cuebtn .tip{position:absolute;right:6px;top:16px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#efe7d4 45%,#cfc3a6)}
 /* ---------- below the table ---------- */
 .copy{max-width:640px;margin:0 auto;padding:40px 20px 0}
 .copy p.tag{color:var(--brass);font-weight:600}
 .copy h1{font:400 clamp(44px,12vw,72px)/1 var(--serif);margin:6px 0 12px}
-.copy .sub{color:#e9dcc4;max-width:32em}
+.copy .sub{color:#b9ae9c;max-width:32em}
 .tv{max-width:640px;margin:34px auto 0;padding:0 20px}
 .tv .card{position:relative;padding:22px 18px;border-radius:18px;border:1px solid rgba(201,163,91,.35);overflow:hidden}
 .tv .card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px);pointer-events:none}
 .tv h2{font:400 30px/1.05 var(--serif)}
-.tv p{color:#d9c39a;margin:6px 0 12px}
+.tv p{color:#a89a84;margin:6px 0 12px}
 .tv ul{list-style:none;display:grid;gap:8px}
 .tv li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);font-weight:600}
 .tv li small{color:var(--brass);font-weight:700;white-space:nowrap}
 .visit{max-width:640px;margin:22px auto 0;padding:0 20px}
-.visit .card{padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#4a111b,#2a0810)}
+.visit .card{padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#1b1817,#100e0e)}
 .visit h2{font:400 30px/1.05 var(--serif);margin-bottom:10px}
 .visit dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:15px}
-.visit dt{color:#d9c39a}.visit dd{font-weight:600;text-align:right}
+.visit dt{color:#a89a84}.visit dd{font-weight:600;text-align:right}
 .visit .open{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;background:var(--brass);color:var(--oxd)}
-.visit .meta{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,163,91,.3);color:#d9c39a;font-size:14px;display:grid;gap:4px}
-footer{max-width:640px;margin:0 auto;padding:26px 20px 150px;color:#b8a88f;font-size:13px}
+.visit .meta{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,163,91,.3);color:#a89a84;font-size:14px;display:grid;gap:4px}
+footer{max-width:640px;margin:0 auto;padding:26px 20px 150px;color:#8a8073;font-size:13px}
 footer strong{color:var(--ivory)}footer p+p{margin-top:8px}
 /* ---------- drawer: the menu slides out of the rail ---------- */
 .dim{position:fixed;inset:0;z-index:50;background:rgba(10,2,4,.55);opacity:0;pointer-events:none;transition:opacity .35s}
 .dim.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;height:min(80svh,720px);display:flex;flex-direction:column;
- background:#f4efe6;color:#2a1417;border-radius:22px 22px 0 0;transform:translateY(104%);transition:transform .5s var(--ease)}
+ background:#161413;color:#efe7d8;border-radius:22px 22px 0 0;transform:translateY(104%);transition:transform .5s var(--ease)}
 .drawer.open{transform:none}
-.drawer .rail{flex:none;background:linear-gradient(180deg,#5a2416,#3f170c);border-radius:22px 22px 0 0;padding:10px 10px 0}
+.drawer .rail{flex:none;background:linear-gradient(180deg,#22150e,#140c08);border-radius:22px 22px 0 0;padding:10px 10px 0}
 .grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 10px}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;padding:10px 14px 12px;border-radius:12px 12px 0 0;color:#e6d3a8;font-weight:600;font-size:15px}
-.tabs button[aria-selected=true]{background:#f4efe6;color:#2a1417}
+.tabs button{flex:none;padding:10px 14px 12px;border-radius:12px 12px 0 0;color:#cdbb95;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:#161413;color:#efe7d8}
 .tabs button b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c);vertical-align:0}
 .pane{flex:1;overflow:auto;padding:18px 18px 110px}
 .pane h2{font:400 34px/1 var(--serif)}
-.pane .lead{color:#6c5a55;font-size:15px;margin:6px 0 12px}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(74,20,28,.12);opacity:0;transform:translateY(10px);animation:in .45s var(--ease) forwards}
+.pane .lead{color:#9b9083;font-size:15px;margin:6px 0 12px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(239,231,216,.08);opacity:0;transform:translateY(10px);animation:in .45s var(--ease) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 .it h3{font-size:17px;font-weight:700;line-height:1.25}
-.it p{font-size:14px;color:#6c5a55}
-.it .b{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#6e1a26;color:#fbf3e4}
+.it p{font-size:14px;color:#9b9083}
+.it .b{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#b89a5e;color:#0b0a0a}
 .it .pr{font-weight:700;white-space:nowrap}
-.it .add{width:44px;height:44px;border-radius:50%;border:1.5px solid #6e1a26;color:#6e1a26;font-size:22px;line-height:1;display:grid;place-items:center}
-.it .add.on{background:#6e1a26;color:#fbf3e4}
-.it.hit{background:rgba(201,163,91,.22);border-radius:12px;padding-inline:10px}
-.it .pk{display:block;font-size:12px;font-weight:700;color:#8a5a1e}
+.it .add{width:44px;height:44px;border-radius:50%;border:1.5px solid #b89a5e;color:#b89a5e;font-size:22px;line-height:1;display:grid;place-items:center}
+.it .add.on{background:#b89a5e;color:#0b0a0a}
+.it.hit{background:rgba(184,154,94,.16);border-radius:12px;padding-inline:10px}
+.it .pk{display:block;font-size:12px;font-weight:700;color:#d9c08a}
 /* ---------- list + clapperboard for the waiter ---------- */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:52;max-width:640px;margin:0 auto;background:#f4efe6;color:#2a1417;border-radius:22px 22px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--ease)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:52;max-width:640px;margin:0 auto;background:#161413;color:#efe7d8;border-radius:22px 22px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--ease)}
 .sheet.open{transform:none}
 .sheet h2{font:400 30px/1.1 var(--serif)}
 .sheet ul{list-style:none;margin:12px 0}
-.sheet li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(74,20,28,.12);font-weight:600}
-.sheet li button{min-width:44px;min-height:44px;font-size:20px;color:#6c5a55}
-.btn{display:block;width:100%;min-height:50px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid rgba(74,20,28,.2);margin-top:10px}
-.btn.main{background:#6e1a26;color:#fbf3e4;border-color:#6e1a26}
+.sheet li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(239,231,216,.08);font-weight:600}
+.sheet li button{min-width:44px;min-height:44px;font-size:20px;color:#9b9083}
+.btn{display:block;width:100%;min-height:50px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid rgba(239,231,216,.16);margin-top:10px}
+.btn.main{background:#b89a5e;color:#0b0a0a;border-color:#b89a5e}
 .klaket{position:fixed;inset:0;z-index:80;background:#141012;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px}
 .klaket.open{display:flex}
 .board{width:min(92vw,460px);background:#1d1a1c;border-radius:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);overflow:hidden}
@@ -134,7 +139,7 @@ footer strong{color:var(--ivory)}footer p+p{margin-top:8px}
 .meta2 div b{display:block;font:400 22px/1.1 var(--serif);letter-spacing:0;color:#fff;margin-top:4px}
 .order{padding:14px 14px 18px;border-top:1px solid #3b3639;list-style:none;display:grid;gap:6px}
 .order li{font:400 clamp(26px,7.5vw,38px)/1.1 var(--serif)}
-.klaket .btn{max-width:460px;background:var(--brass);color:#2a1417;border:0}
+.klaket .btn{max-width:460px;background:var(--brass);color:#efe7d8;border:0}
 
 /* ---------- premium grain + sections ---------- */
 body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
@@ -143,43 +148,43 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .kick{display:flex;align-items:center;gap:10px;color:var(--brass);font-weight:600;font-size:14px}
 .kick:before{content:"";width:28px;height:1px;background:var(--brass)}
 .sec h2{font:400 clamp(32px,8.6vw,44px)/1.02 var(--serif);margin:8px 0 8px}
-.sec .lede{color:#e3d3b6;max-width:30em}
+.sec .lede{color:#b9ae9c;max-width:30em}
 .plan{position:relative;margin-top:18px;aspect-ratio:1/1.18;border-radius:18px;padding:12px;display:grid;gap:10px;
  grid-template-columns:1fr 1fr;grid-template-rows:1.25fr .9fr .9fr .6fr;grid-template-areas:"am am" "ub sn" "vip ok" "bar bar";
- background:linear-gradient(160deg,#2e0a11,#1d0509);border:1px solid rgba(201,163,91,.3)}
+ background:linear-gradient(160deg,#171514,#0e0d0d);border:1px solid rgba(201,163,91,.3)}
 .plan:before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(201,163,91,.06) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(201,163,91,.06) 23px 24px)}
 .zone{position:relative;border-radius:12px;border:1px solid rgba(201,163,91,.35);background:rgba(255,255,255,.03);text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background .3s,border-color .3s,transform .3s var(--ease)}
 .zone b{font:400 19px/1.05 var(--serif);color:var(--ivory)}
-.zone small{font-size:12px;color:#cdb88f;margin-top:3px}
+.zone small{font-size:12px;color:#a89a84;margin-top:3px}
 .zone .mini{position:absolute;inset:10px 10px auto auto;display:flex;gap:5px}
 .zone .mini i{display:block;width:30px;height:16px;border-radius:3px;background:#3b5068;border:2px solid #5a2a18}
 .zone.sel{background:rgba(201,163,91,.16);border-color:var(--brassl);transform:scale(.985)}
 .zone.sel:after{content:"";position:absolute;inset:-1px;border-radius:12px;border:1px solid var(--brassl);animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
-.req{margin-top:14px;padding:16px;border-radius:16px;background:#f4efe6;color:#2a1417}
+.req{margin-top:14px;padding:16px;border-radius:16px;background:#161413;color:#efe7d8}
 .req h3{font:400 24px/1.1 var(--serif)}
-.req p{font-size:14px;color:#6c5a55;margin-top:4px}
+.req p{font-size:14px;color:#9b9083;margin-top:4px}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:40px;height:40px;border-radius:50%;border:1.5px solid #6e1a26;color:#6e1a26;font-size:20px}
+.step button{width:40px;height:40px;border-radius:50%;border:1.5px solid #b89a5e;color:#b89a5e;font-size:20px}
 .step output{min-width:26px;text-align:center;font:400 24px/1 var(--serif)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chips button{padding:9px 13px;border-radius:999px;border:1px solid rgba(74,20,28,.25);font-weight:600;font-size:14px}
-.chips button[aria-pressed=true]{background:#6e1a26;color:#fbf3e4;border-color:#6e1a26}
-.ticket{position:relative;margin-top:14px;padding:16px 16px 14px;border-radius:12px;background:#fffaf0;border:1px dashed #b48d45;display:none}
+.chips button{padding:9px 13px;border-radius:999px;border:1px solid rgba(239,231,216,.18);font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:#b89a5e;color:#0b0a0a;border-color:#b89a5e}
+.ticket{position:relative;margin-top:14px;padding:16px 16px 14px;border-radius:12px;background:#1d1a18;border:1px dashed #b48d45;display:none}
 .ticket.on{display:block;animation:in .5s var(--ease)}
-.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#f4efe6}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#161413}
 .ticket:before{left:-9px}.ticket:after{right:-9px}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
-.ticket dt{color:#6c5a55}.ticket dd{font-weight:700}
-.ticket small{display:block;margin-top:10px;font-size:12px;color:#8a7a70}
-.live{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#cdb88f}
+.ticket dt{color:#9b9083}.ticket dd{font-weight:700}
+.ticket small{display:block;margin-top:10px;font-size:12px;color:#8a8073}
+.live{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#a89a84}
 .live i{width:8px;height:8px;border-radius:50%;border:1px solid var(--brass)}
 /* scoreboard */
-.board3{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,163,91,.35);background:#1b0508}
-.goal{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(201,163,91,.2);font-size:14px;color:#cdb88f}
-.goal .chips{margin:0}.goal .chips button{color:#e6d3a8;border-color:rgba(201,163,91,.4);padding:6px 11px}
-.goal .chips button[aria-pressed=true]{background:var(--brass);color:#2a1417;border-color:var(--brass)}
+.board3{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,163,91,.35);background:#100e0e}
+.goal{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(201,163,91,.2);font-size:14px;color:#a89a84}
+.goal .chips{margin:0}.goal .chips button{color:#cdbb95;border-color:rgba(201,163,91,.4);padding:6px 11px}
+.goal .chips button[aria-pressed=true]{background:var(--brass);color:#efe7d8;border-color:var(--brass)}
 .players{display:grid;grid-template-columns:1fr 1fr}
 .pl{position:relative;padding:16px 14px 14px;text-align:center;transition:background .3s}
 .pl+.pl{border-left:1px solid rgba(201,163,91,.2)}
@@ -191,22 +196,22 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .pl output{display:block;font:400 clamp(64px,22vw,96px)/1 var(--serif);color:var(--ivory);margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .pl output.bump{animation:bump .35s var(--ease)}
 @keyframes bump{40%{transform:scale(1.14);color:var(--brassl)}}
-.pl .avg{font-size:12px;color:#b8a88f}
+.pl .avg{font-size:12px;color:#8a8073}
 .pl .pbtn{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .pl .pbtn button{min-width:44px;height:44px;border-radius:12px;font-weight:700}
-.pl .plus{flex:1;max-width:110px;background:var(--brass);color:#2a1417;font-size:20px}
-.pl .minus{border:1px solid rgba(201,163,91,.4);color:#e6d3a8}
+.pl .plus{flex:1;max-width:110px;background:var(--brass);color:#efe7d8;font-size:20px}
+.pl .minus{border:1px solid rgba(201,163,91,.4);color:#cdbb95}
 .foot3{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(201,163,91,.2)}
-.foot3 button,.foot3 div{padding:13px 8px;font-size:14px;font-weight:600;color:#e6d3a8;text-align:center}
+.foot3 button,.foot3 div{padding:13px 8px;font-size:14px;font-weight:600;color:#cdbb95;text-align:center}
 .foot3 > * + *{border-left:1px solid rgba(201,163,91,.2)}
 .foot3 div b{display:block;font:400 22px/1 var(--serif);color:var(--ivory)}
-.win{display:none;padding:14px;text-align:center;background:var(--brass);color:#2a1417;font:400 22px/1.15 var(--serif)}
+.win{display:none;padding:14px;text-align:center;background:var(--brass);color:#efe7d8;font:400 22px/1.15 var(--serif)}
 .win.on{display:block;animation:in .5s var(--ease)}
 .rules{list-style:none;counter-reset:r;display:grid;gap:10px;margin-top:16px}
-.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;color:#eadcc2}
+.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;color:#c9bfae}
 .rules li:before{content:counter(r);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--brass);color:var(--brassl);font:400 16px/1 var(--serif)}
 .tno{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:600}
-.tno input{width:84px;height:44px;border-radius:10px;border:1px solid rgba(74,20,28,.25);text-align:center;font:400 22px/1 var(--serif);background:#fffaf0}
+.tno input{width:84px;height:44px;border-radius:10px;border:1px solid rgba(239,231,216,.18);text-align:center;font:400 22px/1 var(--serif);background:#1d1a18}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.ball{transform:scale(1)}.ball em{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#fbf3e4;color:#141414;font:700 13px/1 var(--sans);font-style:normal;display:grid;place-items:center}
 .ball span{opacity:1}.it{opacity:1;transform:none}}
 </style>
@@ -219,7 +224,7 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
     <div class="plate">Efendy<small>BİLARDO</small></div>
     <button class="rack" id="rack" aria-label=""><span class="wire" id="wire"></span><b id="cnt">0</b></button>
     <div class="cloth" id="cloth">
-      <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="trail" d=""/></svg>
+      <i class="pocket" style="left:0;top:0"></i><i class="pocket" style="left:100%;top:0"></i><i class="pocket" style="left:0;top:50%"></i><i class="pocket" style="left:100%;top:50%"></i><i class="pocket" style="left:0;top:100%"></i><i class="pocket" style="left:100%;top:100%"></i><canvas class="brk" id="brk"></canvas><svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="trail" d=""/></svg>
       <div class="cue" id="cue"></div>
     </div>
     <div class="chalk" role="group" aria-label="Dil / Language"><button id="lTR" aria-pressed="true">TR</button><button id="lEN" aria-pressed="false">EN</button></div>
@@ -260,7 +265,7 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
   <ol class="order" id="order"></ol></div><button class="btn" id="kClose" data-i="close"></button></div>
 <script>
 {
-const D={"T": {"tr": {"ribbon": "rslvssay konsept tasarımı, Efendy Bilardo'nun resmi menüsü değildir", "hint": "Bir topa dokun, menü masadan açılsın", "tag": "Kavacık, Orhan Veli Kanık Caddesi", "title": "Istaka sende, efendim.", "sub": "Profesyonel Amerikan masaları, üç bant, snooker, VIP PS5 odası ve okey salonu. Menü burada bir masanın üstünde: topa dokun, kategori açılsın; istakayı geri çek, bırak, seçimi Efendi yapsın.", "pull": "İstakayı geri çek, bırak: Efendi seçsin", "salK": "Salon", "salT": "Masanı önceden gör.", "salP": "Salonun temsili planı. Bir alana dokun, kaç kişi geleceğinizi ve saati seç, masa talebin hazır olsun.", "live": "Canlı doluluk, işletmenin masa sistemine bağlanınca burada görünür.", "pickZ": "Önce bir alan seç", "pickZp": "Amerikan masalar, üç bant, snooker, VIP PS5 odası ya da okey salonu.", "rate": "Saatlik ücret", "perH": "/ saat", "ppl": "Kişi", "mk": "Masa talebini hazırla", "noBook": "Bu alan rezervasyonsuz, gel otur.", "tz": "Alan", "tw": "Saat", "tkNote": "Konsept önizleme: işletme bağladığında bu talep doğrudan Efendy'ye gider. Şimdilik kasada gösterebilirsin.", "scK": "Skor defteri", "scT": "Üç bandın sayısını tahta değil, telefon tutsun.", "scP": "Hedefi seç, sayıyı +1 ile yaz, ıska geçince sırayı devret. Seri ve ortalama kendiliğinden hesaplanır.", "goal": "Hedef sayı", "player": "Oyuncu", "avg": "Ort.", "inn": "Seri", "swap": "Sıra karşıda", "reset": "Yeni oyun", "won": "oyunu aldı.", "r1": "Kendi beyaz topunla iki topa da değ: rakibin topuna ve kırmızıya.", "r2": "İkinci topa değmeden önce beyaz top en az üç banta çarpmalı.", "r3": "Sayı yaptıkça masada kalırsın; ıska geçtiğinde sıra rakibe geçer.", "tvT": "Ekranda gördüğünüz salon", "tvP": "Bu masalar dizi setine de dönüştü.", "tv1": "Tozlu Yaka, 24. bölüm", "tv2": "Var Bunlar, 2. sezon 2. bölüm", "visitT": "Kapı her gün açık", "openNow": "Şu an açık", "closedNow": "Şu an kapalı", "f1": "rslvssay konsept tasarımı.", "f2": "Efendy Bilardo Kafe'nin resmi menüsü değildir. Oyun alanları mekânın Instagram paylaşımından ve salon kaydından, diziler mekânın kendi paylaşımlarından, çalışma saatleri harita kaydından alındı; yeme içme ürünleri örnektir, fiyatlar işletme tarafından doldurulmak üzere boş bırakıldı.", "f3": "Masa talebi ve canlı doluluk bu konseptte önizleme olarak gösterilir.", "mine": "Listem", "add": "Listeye ekle", "added": "Listede", "remove": "Çıkar", "forw": "Garsona göster", "clear": "Listeyi temizle", "close": "Kapat", "empty": "Listen boş. Bir topa dokun, beğendiğini + ile ekle.", "picked": "Efendinin seçimi", "price": "Fiyat işletme tarafından eklenecek", "tno": "Masa numaran", "table": "Masa", "scene": "Sipariş", "takeL": "ÇEKİM"}, "en": {"ribbon": "Concept design by rslvssay, not Efendy Bilardo's official menu", "hint": "Tap a ball and the menu opens from the table", "tag": "Kavacık, Orhan Veli Kanık Street", "title": "The cue is yours, sir.", "sub": "Professional American pool tables, three-cushion, snooker, a VIP PS5 room and an okey lounge. Here the menu sits on a table: tap a ball to open a section, or pull the cue back and let go for the Efendy's pick.", "pull": "Pull the cue back, let go: the Efendy picks", "salK": "The hall", "salT": "See your table before you come.", "salP": "A sketch plan of the hall. Tap an area, pick how many of you and what time, and your table request is ready.", "live": "Live table status shows here once the venue connects its table system.", "pickZ": "Pick an area first", "pickZp": "American pool, three-cushion, snooker, the VIP PS5 room or the okey lounge.", "rate": "Hourly rate", "perH": "/ hour", "ppl": "Guests", "mk": "Prepare my table request", "noBook": "No booking needed here, just come in.", "tz": "Area", "tw": "Time", "tkNote": "Concept preview: once the venue connects it, this request goes straight to Efendy. For now, show it at the counter.", "scK": "Score book", "scT": "Let your phone keep the three-cushion score.", "scP": "Set the target, add points with +1, pass the turn after a miss. Innings and average count themselves.", "goal": "Target", "player": "Player", "avg": "Avg.", "inn": "Innings", "swap": "Pass turn", "reset": "New game", "won": "takes the game.", "r1": "Hit both object balls with your own cue ball: your opponent's ball and the red.", "r2": "Before it meets the second ball, your cue ball touches at least three cushions.", "r3": "Keep scoring and you stay at the table; miss and the turn passes.", "tvT": "The hall you've seen on screen", "tvP": "These tables have doubled as a TV set.", "tv1": "Tozlu Yaka, episode 24", "tv2": "Var Bunlar, season 2, episode 2", "visitT": "Open every day", "openNow": "Open now", "closedNow": "Closed now", "f1": "Concept design by rslvssay.", "f2": "It is not the official menu of Efendy Bilardo Kafe. Game areas come from the venue's Instagram post and hall listing, the TV series from the venue's own posts, and hours from its map listing; food and drink items are examples, and prices are left empty for the venue to fill in.", "f3": "The table request and live table status are shown as a preview in this concept.", "mine": "My list", "add": "Add to list", "added": "On the list", "remove": "Remove", "forw": "Show the waiter", "clear": "Clear list", "close": "Close", "empty": "Your list is empty. Tap a ball and add what you like with +.", "picked": "The Efendy's pick", "price": "Price to be added by the venue", "tno": "Your table number", "table": "Table", "scene": "Order", "takeL": "TAKE"}}, "cats": [{"id": "oyun", "c": "#141414", "pos": [50, 20], "short": ["Oyun", "Games"], "n": ["Oyun alanları", "Game areas"], "noAdd": true, "lead": ["Saatlik ücretler işletme tarafından eklenecek", "Hourly rates to be added by the venue"], "items": [{"id": "am", "n": ["Amerikan bilardo", "American pool"], "d": ["Profesyonel masalar", "Professional tables"]}, {"id": "ub", "n": ["Üç bant", "Three-cushion"]}, {"id": "sn", "n": ["Snooker", "Snooker"]}, {"id": "vip", "n": ["VIP PS5 odası", "VIP PS5 room"], "d": ["Özel oda", "Private room"]}, {"id": "ok", "n": ["Okey salonu", "Okey lounge"]}]}, {"id": "kahve", "c": "#6b3f24", "pos": [23, 40], "short": ["Kahve", "Coffee"], "n": ["Kahve ve çay", "Coffee & tea"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "tk", "n": ["Türk Kahvesi", "Turkish Coffee"], "d": ["Lokumla", "With Turkish delight"], "b": ["Efendi usulü", "The Efendy way"]}, {"id": "latte", "n": ["Latte", "Latte"]}, {"id": "cay", "n": ["Demlik Çay", "Pot of Tea"], "d": ["Masaya, ince belli bardaklarla", "To the table, in tulip glasses"]}, {"id": "icedl", "n": ["Iced Latte", "Iced Latte"]}]}, {"id": "mutfak", "c": "#b3202c", "pos": [77, 44], "short": ["Yemek", "Food"], "n": ["Yeme içme", "Food"], "lead": ["Ürün adları örnektir", "Item names are examples"], "items": [{"id": "tost", "n": ["Kaşarlı Tost", "Cheese Toastie"]}, {"id": "burger", "n": ["Efendy Burger", "Efendy Burger"], "d": ["Cheddar, karamelize soğan, patates", "Cheddar, caramelised onion, fries"]}, {"id": "cips", "n": ["Patates Kızartması", "Fries"], "d": ["Masada paylaşmak için", "For sharing at the table"]}, {"id": "makarna", "n": ["Kremalı Makarna", "Creamy Pasta"]}]}, {"id": "tatli", "c": "#e8b923", "pos": [30, 66], "short": ["Tatlı", "Sweets"], "n": ["Tatlılar", "Desserts"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "sufle", "n": ["Sufle", "Chocolate Soufflé"]}, {"id": "cheese", "n": ["San Sebastian", "San Sebastian"]}, {"id": "waffle", "n": ["Waffle", "Waffle"]}]}, {"id": "soguk", "c": "#2f5d9e", "pos": [72, 70], "short": ["Soğuk", "Cold"], "n": ["Soğuk içecekler", "Cold drinks"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "limo", "n": ["Ev yapımı limonata", "Homemade lemonade"]}, {"id": "shake", "n": ["Milkshake", "Milkshake"]}, {"id": "soda", "n": ["Soda, meşrubat", "Soda, soft drinks"]}, {"id": "enerji", "n": ["Enerji içeceği", "Energy drink"]}]}], "zones": [{"id": "am", "n": ["Amerikan masalar", "American pool"], "d": ["Profesyonel masalar", "Professional tables"], "mini": 3, "book": true}, {"id": "ub", "n": ["Üç bant", "Three-cushion"], "d": ["Karambol masası", "Carom table"], "mini": 1, "book": true}, {"id": "sn", "n": ["Snooker", "Snooker"], "d": ["Snooker masası", "Snooker table"], "mini": 1, "book": true}, {"id": "vip", "n": ["VIP PS5 odası", "VIP PS5 room"], "d": ["Özel oda", "Private room"], "book": true}, {"id": "ok", "n": ["Okey salonu", "Okey lounge"], "d": ["Konforlu okey masaları", "Comfortable okey tables"], "book": true}, {"id": "bar", "n": ["Yeme içme", "Food & drinks"], "d": ["Masanın yanına servis", "Served at your table"], "book": false}], "times": [["Hemen", "Right now"], ["19:00", "19:00"], ["21:00", "21:00"], ["23:00", "23:00"]], "hours": [[["Pazartesi – Perşembe, Cumartesi – Pazar", "Mon – Thu, Sat – Sun"], "09:00 – 01:00"], [["Cuma", "Friday"], "09:30 – 01:00"]], "open": [["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:30", "01:00"], ["09:00", "01:00"]], "area": ["Orhan Veli Kanık Cad. No:60A, Kavacık, Beykoz, İstanbul", "Orhan Veli Kanık Cad. No:60A, Kavacık, Beykoz, Istanbul"], "handle": "@efendybilardo"};
+const D={"T": {"tr": {"ribbon": "rslvssay konsept tasarımı, Efendy Bilardo'nun resmi menüsü değildir", "hint": "Bir topa dokun: beyaz top vursun, top cebe girsin, menü açılsın", "tag": "Kavacık, Orhan Veli Kanık Caddesi", "title": "Istaka sende, efendim.", "sub": "Profesyonel Amerikan masaları, üç bant, snooker, VIP PS5 odası ve okey salonu. Menü burada bir masanın üstünde: topa dokun, kategori açılsın; istakayı geri çek, bırak, seçimi Efendi yapsın.", "pull": "İstakayı geri çek, bırak: Efendi seçsin", "salK": "Salon", "salT": "Masanı önceden gör.", "salP": "Salonun temsili planı. Bir alana dokun, kaç kişi geleceğinizi ve saati seç, masa talebin hazır olsun.", "live": "Canlı doluluk, işletmenin masa sistemine bağlanınca burada görünür.", "pickZ": "Önce bir alan seç", "pickZp": "Amerikan masalar, üç bant, snooker, VIP PS5 odası ya da okey salonu.", "rate": "Saatlik ücret", "perH": "/ saat", "ppl": "Kişi", "mk": "Masa talebini hazırla", "noBook": "Bu alan rezervasyonsuz, gel otur.", "tz": "Alan", "tw": "Saat", "tkNote": "Konsept önizleme: işletme bağladığında bu talep doğrudan Efendy'ye gider. Şimdilik kasada gösterebilirsin.", "scK": "Skor defteri", "scT": "Üç bandın sayısını tahta değil, telefon tutsun.", "scP": "Hedefi seç, sayıyı +1 ile yaz, ıska geçince sırayı devret. Seri ve ortalama kendiliğinden hesaplanır.", "goal": "Hedef sayı", "player": "Oyuncu", "avg": "Ort.", "inn": "Seri", "swap": "Sıra karşıda", "reset": "Yeni oyun", "won": "oyunu aldı.", "r1": "Kendi beyaz topunla iki topa da değ: rakibin topuna ve kırmızıya.", "r2": "İkinci topa değmeden önce beyaz top en az üç banta çarpmalı.", "r3": "Sayı yaptıkça masada kalırsın; ıska geçtiğinde sıra rakibe geçer.", "tvT": "Ekranda gördüğünüz salon", "tvP": "Bu masalar dizi setine de dönüştü.", "tv1": "Tozlu Yaka, 24. bölüm", "tv2": "Var Bunlar, 2. sezon 2. bölüm", "visitT": "Kapı her gün açık", "openNow": "Şu an açık", "closedNow": "Şu an kapalı", "f1": "rslvssay konsept tasarımı.", "f2": "Efendy Bilardo Kafe'nin resmi menüsü değildir. Oyun alanları mekânın Instagram paylaşımından ve salon kaydından, diziler mekânın kendi paylaşımlarından, çalışma saatleri harita kaydından alındı; yeme içme ürünleri örnektir, fiyatlar işletme tarafından doldurulmak üzere boş bırakıldı.", "f3": "Masa talebi ve canlı doluluk bu konseptte önizleme olarak gösterilir.", "mine": "Listem", "add": "Listeye ekle", "added": "Listede", "remove": "Çıkar", "forw": "Garsona göster", "clear": "Listeyi temizle", "close": "Kapat", "empty": "Listen boş. Bir topa dokun, beğendiğini + ile ekle.", "picked": "Efendinin seçimi", "price": "Fiyat işletme tarafından eklenecek", "tno": "Masa numaran", "table": "Masa", "scene": "Sipariş", "takeL": "ÇEKİM"}, "en": {"ribbon": "Concept design by rslvssay, not Efendy Bilardo's official menu", "hint": "Tap a ball: the cue ball sinks it and the menu opens", "tag": "Kavacık, Orhan Veli Kanık Street", "title": "The cue is yours, sir.", "sub": "Professional American pool tables, three-cushion, snooker, a VIP PS5 room and an okey lounge. Here the menu sits on a table: tap a ball to open a section, or pull the cue back and let go for the Efendy's pick.", "pull": "Pull the cue back, let go: the Efendy picks", "salK": "The hall", "salT": "See your table before you come.", "salP": "A sketch plan of the hall. Tap an area, pick how many of you and what time, and your table request is ready.", "live": "Live table status shows here once the venue connects its table system.", "pickZ": "Pick an area first", "pickZp": "American pool, three-cushion, snooker, the VIP PS5 room or the okey lounge.", "rate": "Hourly rate", "perH": "/ hour", "ppl": "Guests", "mk": "Prepare my table request", "noBook": "No booking needed here, just come in.", "tz": "Area", "tw": "Time", "tkNote": "Concept preview: once the venue connects it, this request goes straight to Efendy. For now, show it at the counter.", "scK": "Score book", "scT": "Let your phone keep the three-cushion score.", "scP": "Set the target, add points with +1, pass the turn after a miss. Innings and average count themselves.", "goal": "Target", "player": "Player", "avg": "Avg.", "inn": "Innings", "swap": "Pass turn", "reset": "New game", "won": "takes the game.", "r1": "Hit both object balls with your own cue ball: your opponent's ball and the red.", "r2": "Before it meets the second ball, your cue ball touches at least three cushions.", "r3": "Keep scoring and you stay at the table; miss and the turn passes.", "tvT": "The hall you've seen on screen", "tvP": "These tables have doubled as a TV set.", "tv1": "Tozlu Yaka, episode 24", "tv2": "Var Bunlar, season 2, episode 2", "visitT": "Open every day", "openNow": "Open now", "closedNow": "Closed now", "f1": "Concept design by rslvssay.", "f2": "It is not the official menu of Efendy Bilardo Kafe. Game areas come from the venue's Instagram post and hall listing, the TV series from the venue's own posts, and hours from its map listing; food and drink items are examples, and prices are left empty for the venue to fill in.", "f3": "The table request and live table status are shown as a preview in this concept.", "mine": "My list", "add": "Add to list", "added": "On the list", "remove": "Remove", "forw": "Show the waiter", "clear": "Clear list", "close": "Close", "empty": "Your list is empty. Tap a ball and add what you like with +.", "picked": "The Efendy's pick", "price": "Price to be added by the venue", "tno": "Your table number", "table": "Table", "scene": "Order", "takeL": "TAKE"}}, "cats": [{"id": "oyun", "num": 8, "c": "#141414", "pos": [50, 20], "short": ["Oyun", "Games"], "n": ["Oyun alanları", "Game areas"], "noAdd": true, "lead": ["Saatlik ücretler işletme tarafından eklenecek", "Hourly rates to be added by the venue"], "items": [{"id": "am", "n": ["Amerikan bilardo", "American pool"], "d": ["Profesyonel masalar", "Professional tables"]}, {"id": "ub", "n": ["Üç bant", "Three-cushion"]}, {"id": "sn", "n": ["Snooker", "Snooker"]}, {"id": "vip", "n": ["VIP PS5 odası", "VIP PS5 room"], "d": ["Özel oda", "Private room"]}, {"id": "ok", "n": ["Okey salonu", "Okey lounge"]}]}, {"id": "kahve", "num": 7, "c": "#6b2424", "pos": [23, 40], "short": ["Kahve", "Coffee"], "n": ["Kahve ve çay", "Coffee & tea"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "tk", "n": ["Türk Kahvesi", "Turkish Coffee"], "d": ["Lokumla", "With Turkish delight"], "b": ["Efendi usulü", "The Efendy way"]}, {"id": "latte", "n": ["Latte", "Latte"]}, {"id": "cay", "n": ["Demlik Çay", "Pot of Tea"], "d": ["Masaya, ince belli bardaklarla", "To the table, in tulip glasses"]}, {"id": "icedl", "n": ["Iced Latte", "Iced Latte"]}]}, {"id": "mutfak", "num": 3, "c": "#b3202c", "pos": [77, 44], "short": ["Yemek", "Food"], "n": ["Yeme içme", "Food"], "lead": ["Ürün adları örnektir", "Item names are examples"], "items": [{"id": "tost", "n": ["Kaşarlı Tost", "Cheese Toastie"]}, {"id": "burger", "n": ["Efendy Burger", "Efendy Burger"], "d": ["Cheddar, karamelize soğan, patates", "Cheddar, caramelised onion, fries"]}, {"id": "cips", "n": ["Patates Kızartması", "Fries"], "d": ["Masada paylaşmak için", "For sharing at the table"]}, {"id": "makarna", "n": ["Kremalı Makarna", "Creamy Pasta"]}]}, {"id": "tatli", "num": 1, "c": "#e8b923", "pos": [30, 66], "short": ["Tatlı", "Sweets"], "n": ["Tatlılar", "Desserts"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "sufle", "n": ["Sufle", "Chocolate Soufflé"]}, {"id": "cheese", "n": ["San Sebastian", "San Sebastian"]}, {"id": "waffle", "n": ["Waffle", "Waffle"]}]}, {"id": "soguk", "num": 2, "c": "#2f5d9e", "pos": [72, 70], "short": ["Soğuk", "Cold"], "n": ["Soğuk içecekler", "Cold drinks"], "lead": ["Örnek ürünler", "Sample items"], "items": [{"id": "limo", "n": ["Ev yapımı limonata", "Homemade lemonade"]}, {"id": "shake", "n": ["Milkshake", "Milkshake"]}, {"id": "soda", "n": ["Soda, meşrubat", "Soda, soft drinks"]}, {"id": "enerji", "n": ["Enerji içeceği", "Energy drink"]}]}], "zones": [{"id": "am", "n": ["Amerikan masalar", "American pool"], "d": ["Profesyonel masalar", "Professional tables"], "mini": 3, "book": true}, {"id": "ub", "n": ["Üç bant", "Three-cushion"], "d": ["Karambol masası", "Carom table"], "mini": 1, "book": true}, {"id": "sn", "n": ["Snooker", "Snooker"], "d": ["Snooker masası", "Snooker table"], "mini": 1, "book": true}, {"id": "vip", "n": ["VIP PS5 odası", "VIP PS5 room"], "d": ["Özel oda", "Private room"], "book": true}, {"id": "ok", "n": ["Okey salonu", "Okey lounge"], "d": ["Konforlu okey masaları", "Comfortable okey tables"], "book": true}, {"id": "bar", "n": ["Yeme içme", "Food & drinks"], "d": ["Masanın yanına servis", "Served at your table"], "book": false}], "times": [["Hemen", "Right now"], ["19:00", "19:00"], ["21:00", "21:00"], ["23:00", "23:00"]], "hours": [[["Pazartesi – Perşembe, Cumartesi – Pazar", "Mon – Thu, Sat – Sun"], "09:00 – 01:00"], [["Cuma", "Friday"], "09:30 – 01:00"]], "open": [["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:00", "01:00"], ["09:30", "01:00"], ["09:00", "01:00"]], "area": ["Orhan Veli Kanık Cad. No:60A, Kavacık, Beykoz, İstanbul", "Orhan Veli Kanık Cad. No:60A, Kavacık, Beykoz, Istanbul"], "handle": "@efendybilardo"};
 let L="tr",pick=[],take=1,cur=null,busy=false;try{L=localStorage.getItem("efendy2-l")||"tr";pick=JSON.parse(localStorage.getItem("efendy2-p")||"[]")}catch(e){}
 const $=id=>document.getElementById(id),ix=()=>L=="tr"?0:1,t=k=>D.T[L][k],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const all=D.cats.flatMap(c=>c.items.map(x=>({...x,cat:c.id}))),byId=id=>all.find(x=>x.id==id);pick=pick.filter(byId);
@@ -268,9 +273,9 @@ const save=()=>{try{localStorage.setItem("efendy2-l",L);localStorage.setItem("ef
 const cloth=$("cloth"),cue=$("cue"),HOME=[50,88];
 /* diamonds on the rails */
 (()=>{const tb=$("table");for(let k=1;k<4;k++){for(const x of [2.3,97.7]){const d=document.createElement("i");d.className="dia";d.style.left=x+"%";d.style.top=(4.4+91.2*k/4)+"%";tb.appendChild(d)}}
- for(let k=1;k<4;k++){for(const y of (k==2?[2.3,97.7]:[2.3])){const d=document.createElement("i");d.className="dia";d.style.left=(6.5+87*k/(k?4:4))+"%";d.style.top=y+"%";tb.appendChild(d)}}})();
+ for(let k=1;k<4;k++){for(const y of (k==2?[]:[2.3])){const d=document.createElement("i");d.className="dia";d.style.left=(6.5+87*k/(k?4:4))+"%";d.style.top=y+"%";tb.appendChild(d)}}})();
 /* category balls */
-D.cats.forEach(c=>{const b=document.createElement("button");b.className="ball";b.dataset.cat=c.id;b.style.setProperty("--c",c.c);b.style.left=c.pos[0]+"%";b.style.top=c.pos[1]+"%";b.innerHTML=(c.id=="oyun"?"<em>8</em>":"")+"<span></span>";cloth.appendChild(b)});
+D.cats.forEach(c=>{const b=document.createElement("button");b.className="ball";b.dataset.cat=c.id;b.style.setProperty("--c",c.c);b.style.left=c.pos[0]+"%";b.style.top=c.pos[1]+"%";b.innerHTML=`<em>${c.num}</em><span></span>`;cloth.appendChild(b)});
 const place=(el,[x,y])=>{el.style.left=x+"%";el.style.top=y+"%"};place(cue,HOME);
 let render=function(){document.documentElement.lang=L;
  document.querySelectorAll("[data-i]").forEach(e=>{const v=D.T[L][e.dataset.i];if(typeof v=="string")e.textContent=v});
@@ -281,27 +286,70 @@ let render=function(){document.documentElement.lang=L;
  beads();if(cur)fillDrawer(cur)};
 function openNow(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"})),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),mm=s=>{const[h,i]=s.split(":").map(Number);return h*60+i};
  const inS=(s,x)=>{let a=mm(s[0]),b=mm(s[1]);if(b<=a)b+=1440;return x>=a&&x<b};return inS(D.open[d],m)||inS(D.open[(d+6)%7],m+1440)}
-function beads(){const w=$("wire");w.innerHTML="";for(let k=0;k<6;k++){const i=document.createElement("i");i.style.left=(k<pick.length?k*13:86-(6-k)*13+2)+"px";w.appendChild(i)}$("cnt").textContent=pick.length}
+function beads(){const w=$("wire");w.innerHTML="";for(let k=0;k<6;k++){const i=document.createElement("i");i.style.left=(k<pick.length?k*11:74-(6-k)*11+2)+"px";w.appendChild(i)}$("cnt").textContent=pick.length}
 /* ---------- shots ---------- */
-function trailTo(pts,dur){const p=$("trail");p.setAttribute("d","M"+pts.map(q=>q.join(" ")).join(" L"));const len=p.getTotalLength();
+function trailTo(pts,dur){return;const p=$("trail");p.setAttribute("d","M"+pts.map(q=>q.join(" ")).join(" L"));const len=p.getTotalLength();
  p.style.transition="none";p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.style.opacity=.85;p.getBoundingClientRect();
  p.style.transition=`stroke-dashoffset ${dur}ms linear, opacity 1.2s ${dur+500}ms`;p.style.strokeDashoffset=0;p.style.opacity=0}
 function roll(pts,dur){if(reduce){place(cue,pts[pts.length-1]);return Promise.resolve()}
  const r=cloth.getBoundingClientRect(),kf=pts.map(([x,y])=>({left:x+"%",top:y+"%"}));trailTo(pts,dur);
  return new Promise(res=>{const a=cue.animate(kf,{duration:dur,easing:"cubic-bezier(.25,.6,.35,1)"});a.onfinish=()=>{place(cue,pts[pts.length-1]);res()}})}
+const PK=[[0,0],[100,0],[0,50],[100,50],[0,100],[100,100]];
+function sink(b,c,from){if(reduce)return Promise.resolve();const r=cloth.getBoundingClientRect(),asp=r.height/r.width;
+ const dx=c.pos[0]-from[0],dy=(c.pos[1]-from[1])*asp,d=Math.hypot(dx,dy)||1;let best=PK[0],bs=-9;
+ PK.forEach(p=>{const px=p[0]-c.pos[0],py=(p[1]-c.pos[1])*asp,pd=Math.hypot(px,py)||1,sc=(px*dx+py*dy)/(pd*d)-pd/400;if(sc>bs){bs=sc;best=p}});
+ b.classList.add("sink");b.style.left=best[0]+"%";b.style.top=best[1]+"%";
+ setTimeout(()=>{b.classList.remove("sink","on");b.style.left=c.pos[0]+"%";b.style.top=c.pos[1]+"%";setTimeout(()=>b.classList.add("on"),900)},480);
+ return new Promise(r=>setTimeout(r,300))}
 function knock(b,from){const dx=b.offsetLeft-from[0]*cloth.clientWidth/100,dy=b.offsetTop-from[1]*cloth.clientHeight/100,d=Math.hypot(dx,dy)||1;
  b.style.setProperty("--kx",dx/d*8+"px");b.style.setProperty("--ky",dy/d*8+"px");b.classList.remove("knock");void b.offsetWidth;b.classList.add("knock")}
 async function shootAt(catId,thenOpen=true,itemId=null){if(busy)return;busy=true;const c=D.cats.find(c=>c.id==catId),b=document.querySelector(`.ball[data-cat="${catId}"]`);
  const start=[parseFloat(cue.style.left),parseFloat(cue.style.top)],dx=c.pos[0]-start[0],dy=c.pos[1]-start[1],d=Math.hypot(dx,dy),stop=[c.pos[0]-dx/d*9,c.pos[1]-dy/d*9];
- await roll([start,stop],420);knock(b,stop);await new Promise(r=>setTimeout(r,140));busy=false;if(thenOpen)openDrawer(catId,itemId);
+ await roll([start,stop],420);await sink(b,c,start);busy=false;if(thenOpen)openDrawer(catId,itemId);
  setTimeout(()=>roll([stop,HOME],900),500)}
 cloth.addEventListener("click",e=>{const b=e.target.closest(".ball");if(b)shootAt(b.dataset.cat)});
 /* opening: a three-cushion run that wakes the balls */
 async function opening(){const balls=[...document.querySelectorAll(".ball")];
- if(reduce){balls.forEach(b=>b.classList.add("on"));return}
+ if(reduce){balls.forEach(b=>b.classList.add("on"));$("brk").remove();return}
+ await breakShot();balls.forEach((b,k)=>setTimeout(()=>b.classList.add("on"),k*120));return}
+function breakShot(){return new Promise(done=>{const cv=$("brk"),r=cloth.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;
+ cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);const R=W*.036,PR=W*.06;
+ const col=["#e8b923","#2f5d9e","#b3202c","#5b2a86","#e06a1b","#1d7a46","#6b2424","#141414"];
+ const pk=[[0,0],[W,0],[0,H/2],[W,H/2],[0,H],[W,H]];
+ const order=[1,9,2,10,8,3,11,7,14,4,5,13,15,6,12],B=[];let k=0;const ax=W/2,ay=H*.24;
+ for(let row=0;row<5;row++)for(let i=0;i<=row;i++){const n=order[k++];B.push({n,x:ax+(i-row/2)*R*2.02,y:ay-row*R*1.76,vx:0,vy:0,in:false,s:1})}
+ const cue={n:0,x:W/2+R*.3,y:H*.84,vx:0,vy:0,in:false,s:1};B.push(cue);
+ const draw=()=>{x.clearRect(0,0,W,H);B.forEach(b=>{if(b.s<=0)return;const rr=R*b.s;x.save();x.globalAlpha=Math.min(1,b.s*1.2);
+  x.beginPath();x.arc(b.x+rr*.15,b.y+rr*.25,rr,0,7);x.fillStyle="rgba(0,0,0,.25)";x.fill();
+  x.beginPath();x.arc(b.x,b.y,rr,0,7);x.clip();
+  if(b.n==0){x.fillStyle="#f3ecda";x.fillRect(b.x-rr,b.y-rr,rr*2,rr*2)}
+  else if(b.n>8){x.fillStyle="#f3ecda";x.fillRect(b.x-rr,b.y-rr,rr*2,rr*2);x.fillStyle=col[b.n-9];x.fillRect(b.x-rr,b.y-rr*.55,rr*2,rr*1.1)}
+  else{x.fillStyle=col[b.n-1];x.fillRect(b.x-rr,b.y-rr,rr*2,rr*2)}
+  if(b.n){x.beginPath();x.arc(b.x,b.y,rr*.45,0,7);x.fillStyle="#fbf3e4";x.fill();x.fillStyle="#141414";x.font=`700 ${rr*.62}px Hanken Grotesk,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(b.n,b.x,b.y+rr*.04)}
+  const g=x.createRadialGradient(b.x-rr*.35,b.y-rr*.4,rr*.05,b.x,b.y,rr);g.addColorStop(0,"rgba(255,255,255,.6)");g.addColorStop(.35,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.3)");x.fillStyle=g;x.fillRect(b.x-rr,b.y-rr,rr*2,rr*2);x.restore()})};
+ const hideCue=()=>{cue_el.style.opacity=0};const cue_el=$("cue");hideCue();
+ // cue stick slides in, pulls back, strikes
+ const t0=performance.now();let struck=false,last=t0,still=0;
+ const step=now=>{const t=now-t0;
+  if(!struck){draw();const pull=t<500?(1-t/500)*H*.18+R*1.6:t<900?R*1.6+(t-500)/400*R*2.2:R*3.8-(t-900)/110*R*2.6;
+   x.save();x.translate(cue.x,cue.y+pull);x.fillStyle="#e7cf9a";x.fillRect(-W*.012,0,W*.024,H*.5);x.fillStyle="#7fb6e6";x.fillRect(-W*.012,0,W*.024,R*.35);x.fillStyle="#1d0d08";x.fillRect(-W*.014,H*.3,W*.028,H*.2);x.restore();
+   if(t>1010){struck=true;cue.vx=-W*.0035;cue.vy=-H*.062}requestAnimationFrame(step);return}
+  for(let sub=0;sub<3;sub++){let mv=false;
+   B.forEach(b=>{if(b.in){b.s-=.06;return}b.x+=b.vx/3;b.y+=b.vy/3;const f=Math.pow(.986,1/3);b.vx*=f;b.vy*=f;if(Math.hypot(b.vx,b.vy)<.04){b.vx=b.vy=0}else mv=true;
+    for(const p of pk)if(Math.hypot(b.x-p[0],b.y-p[1])<PR){b.in=true;b.vx=b.vy=0;b.x=b.x*.6+p[0]*.4;b.y=b.y*.6+p[1]*.4}
+    if(b.in)return;if(b.x<R){b.x=R;b.vx=-b.vx*.8}if(b.x>W-R){b.x=W-R;b.vx=-b.vx*.8}if(b.y<R){b.y=R;b.vy=-b.vy*.8}if(b.y>H-R){b.y=H-R;b.vy=-b.vy*.8}});
+   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];if(a.in||c.in)continue;const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);
+    if(d>0&&d<R*2){const nx=dx/d,ny=dy/d,ov=(R*2-d)/2;a.x-=nx*ov;a.y-=ny*ov;c.x+=nx*ov;c.y+=ny*ov;const p=(a.vx-c.vx)*nx+(a.vy-c.vy)*ny;if(p>0){a.vx-=p*nx*.98;a.vy-=p*ny*.98;c.vx+=p*nx*.98;c.vy+=p*ny*.98}}}
+   if(!mv)still++;else still=0}
+  draw();
+  if(t>5200||(t>1600&&still>20)){cv.style.opacity=0;cue_el.style.transition="opacity .5s";cue_el.style.opacity=1;setTimeout(()=>{cv.remove();done()},500);
+   setTimeout(done,150);return}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step)})}
+async function _unusedOpening(){const balls=[]; {
  await new Promise(r=>setTimeout(r,500));
  const path=[HOME,[96,58],[4,30],[70,3],[96,20],[50,50],HOME];
- const leg=roll(path,2600);balls.forEach((b,k)=>setTimeout(()=>b.classList.add("on"),300+k*380));await leg}
+ const leg=roll(path,2600);await leg}}
 /* ---------- drawer ---------- */
 function openDrawer(catId,hit){cur=catId;fillDrawer(catId,hit);$("drawer").classList.add("open");$("dim").classList.add("open")}
 function closeAll(){$("drawer").classList.remove("open");$("sheet").classList.remove("open");$("dim").classList.remove("open");cur=null}
@@ -315,7 +363,7 @@ $("pane").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if
  const on=pick.includes(id);b.classList.toggle("on",on);b.textContent=on?"✓":"+";b.setAttribute("aria-label",on?t("added"):t("add"));beads()});
 $("dim").onclick=closeAll;
 /* ---------- the list and the clapperboard ---------- */
-function openList(){const i=ix();closeAll();$("sheet").innerHTML=`<h2>${t("mine")}</h2>${pick.length?`<ul>${pick.map(id=>`<li>${byId(id).n[i]}<button data-rm="${id}" aria-label="${t("remove")}">×</button></li>`).join("")}</ul><label class="tno"><span>${t("tno")}</span><input id="tnoI" inputmode="numeric" maxlength="3" value="${tno}" aria-label="${t("tno")}"></label><button class="btn main" id="toK">${t("forw")}</button><button class="btn" id="clr">${t("clear")}</button>`:`<p style="margin:12px 0;color:#6c5a55">${t("empty")}</p>`}<button class="btn" data-close>${t("close")}</button>`;
+function openList(){const i=ix();closeAll();$("sheet").innerHTML=`<h2>${t("mine")}</h2>${pick.length?`<ul>${pick.map(id=>`<li>${byId(id).n[i]}<button data-rm="${id}" aria-label="${t("remove")}">×</button></li>`).join("")}</ul><label class="tno"><span>${t("tno")}</span><input id="tnoI" inputmode="numeric" maxlength="3" value="${tno}" aria-label="${t("tno")}"></label><button class="btn main" id="toK">${t("forw")}</button><button class="btn" id="clr">${t("clear")}</button>`:`<p style="margin:12px 0;color:#9b9083">${t("empty")}</p>`}<button class="btn" data-close>${t("close")}</button>`;
  $("sheet").classList.add("open");$("dim").classList.add("open")}
 $("rack").onclick=openList;
 $("sheet").addEventListener("click",e=>{const g=s=>e.target.closest(s);let el;
