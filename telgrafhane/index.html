@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telgrafhane 1855 · kahve & tatlı menüsü · konsept by rslvssay</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4ede2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ede2;--bg2:#efe6d7;--card:#fbf7f0;--thumb:#ece2d1;--sheet:#fbf7f0;--line:rgba(27,23,18,.13);--line2:rgba(27,23,18,.28);--acc:#1b1712;--acc2:#8a6a3b;--onacc:#f4ede2;--ink:#1b1712;--mute:#6f6457;--price:#1b1712;--soft:rgba(138,106,59,.13);--rib:#1b1712;--hdr:rgba(244,237,226,.94);--herobg:linear-gradient(180deg,#efe5d4,#f4ede2);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px;background:var(--bg)}
+body{color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,.item:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:12px}
+a{color:inherit}
+svg{display:block}
+.ribbon{background:var(--rib);color:var(--acc2);font-size:13px;text-align:center;padding:7px 14px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:var(--hdr);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+.logo{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:.01em;line-height:1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.logo i{font-style:normal;color:var(--acc2)}
+.logo small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.04em}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{min-width:44px;min-height:36px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.tabs{max-width:760px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);transition:.3s var(--ease)}
+.tabs a.on{color:var(--ink);border-color:var(--acc2);background:var(--soft)}
+.hero{position:relative;height:min(60vh,540px);min-height:390px;overflow:hidden;display:flex;align-items:flex-end;background:var(--herobg)}
+.hero .art{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:4%}
+.hero .art svg{width:min(560px,112%);height:auto}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(1.18) scaleX(.92)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 40%,var(--bg) 100%);pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hcopy{position:relative;z-index:2;max-width:760px;width:100%;margin:0 auto;padding:0 18px 24px}
+.hcopy p{color:var(--acc2);font-size:15px;font-weight:600;letter-spacing:.02em}
+.hcopy h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,11.5vw,70px);line-height:1;margin:6px 0 10px}
+.hcopy h1 span{display:inline-block;opacity:0;transform:translateY(22px);filter:blur(8px);animation:up 1s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.hcopy .sub{opacity:.85;max-width:30em;font-size:16px}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+.finder{margin:8px 0 6px}
+.finder h2{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:10px}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;transition:.25s var(--ease)}
+.moods button b{width:10px;height:10px;border-radius:50%}
+.moods button[aria-pressed=true]{border-color:var(--acc2);background:var(--soft)}
+.count{color:var(--mute);font-size:14px;margin-top:10px;min-height:22px}
+section.cat{padding-top:30px}
+.cat>h2{font-family:var(--serif);font-size:33px;font-weight:600;line-height:1.05}
+.cat>p.lead{color:var(--mute);margin:4px 0 14px;font-size:15px}
+.cat>h2+.simple,.cat>h2+.grid{margin-top:14px}
+.grid{display:grid;gap:12px}
+.item{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .3s;cursor:pointer}
+.item.in{opacity:1;transform:none}
+.item.hide{display:none}
+.item:active{border-color:var(--acc2)}
+.thumb{position:relative;width:78px;height:78px;border-radius:16px;background:var(--thumb);display:grid;place-items:center;color:var(--acc2);overflow:hidden}
+.thumb svg{width:40px;height:40px;transition:transform .6s var(--ease)}
+.item.in .thumb svg{animation:pop .7s var(--ease)}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.thumb .cam{position:absolute;right:5px;bottom:5px;width:18px;height:18px;border-radius:6px;background:var(--bg);color:var(--mute);display:grid;place-items:center}
+.thumb .cam svg{width:12px;height:12px}
+.info h3{font-size:17px;font-weight:700;line-height:1.25}
+.info .notes{color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tags em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--acc2);font-weight:600}
+.tags em.b{background:var(--acc);color:var(--onacc)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.price{font-weight:700;color:var(--price);font-size:15px;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--acc2);transition:.25s var(--ease)}
+.add.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.simple{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.row h3{font-size:16px;font-weight:600}
+.row p{font-size:14px;color:var(--mute)}
+.row .price{align-self:center}
+.photo{margin-top:34px;border:1.5px dashed var(--line2);border-radius:22px;padding:22px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;overflow:hidden}
+.photo .ph{aspect-ratio:1;border-radius:12px;background:var(--thumb);display:grid;place-items:center;color:var(--mute)}
+.photo .ph svg{width:26px;height:26px}
+.photo .ph:nth-child(2){animation:float 5s ease-in-out infinite}
+.photo .ph:nth-child(1),.photo .ph:nth-child(3){animation:float 5s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-5px)}}
+.photo div.tx{grid-column:1/-1;margin-top:8px}
+.photo h2{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
+.photo p{color:var(--mute);font-size:15px;margin-top:4px}
+.visit{margin-top:30px;padding:20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.visit h2{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.05;margin-bottom:10px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}
+.visit dt{color:var(--mute)}
+.visit dd{font-weight:600;text-align:right}
+.visit .open{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;background:var(--soft);color:var(--acc2)}
+.visit .open b{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.visit .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:grid;gap:4px}
+footer{max-width:760px;margin:auto;padding:26px 16px 140px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer strong{color:var(--ink)}
+footer p+p{margin-top:8px}
+.tray{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,160%);transition:transform .5s var(--ease);min-height:52px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:700;font-size:16px;box-shadow:0 10px 26px -10px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px}
+.tray.show{transform:translate(-50%,0)}
+.tray span{background:var(--onacc);color:var(--acc);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:760px;margin:auto;background:var(--sheet);border-radius:26px 26px 0 0;border:1px solid var(--line);padding:10px 18px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--ease);max-height:86vh;overflow:auto}
+.sheet.open{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 14px}
+.sheet h2{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.sheet .big{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.sheet .big .thumb{width:96px;height:96px;flex:none}
+.sheet .big .thumb svg{width:50px;height:50px}
+.sheet p{color:var(--mute)}
+.sheet ul{list-style:none;margin:12px 0}
+.sheet li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.sheet li button{min-width:44px;min-height:44px;color:var(--mute);font-size:20px}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:16px;font-weight:700;font-size:16px;border:1px solid var(--line)}
+.btn.main{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.waiter{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+.waiter.open{display:flex}
+.waiter small{color:var(--acc2);font-weight:700;font-size:15px}
+.waiter ol{list-style:none;display:grid;gap:10px}
+.waiter li{font-family:var(--serif);font-size:clamp(30px,9vw,52px);font-weight:600;line-height:1.05}
+.waiter .btn{padding:0 28px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.item{opacity:1;transform:none}.hcopy h1 span{opacity:1;transform:none;filter:none}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="ribbon" data-i="ribbon"></div>
+<header>
+  <div class="bar">
+    <div class="logo"><span>telgrafhane</span><small>1855</small></div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="lTR" aria-pressed="true">TR</button>
+      <button id="lEN" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<div class="hero">
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 400 250" fill="none" stroke="#1b1712" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<circle class="draw" pathLength="1" cx="300" cy="62" r="22" stroke="#8a6a3b"/>
+<path class="draw" pathLength="1" d="M30 170h70v-58h8v-8h6v8h8v-8h6v8h8v58M100 112v-6"/>
+<path class="draw" pathLength="1" d="M136 170v-82h6v-8h6v8h6v-8h6v8h6v-8h6v82M142 104h24v18h-24zM154 140v30"/>
+<path class="draw" pathLength="1" d="M172 170h56v-44h6v-6h6v6h6v-6h6v6h6v44M228 170h40"/>
+<path class="draw" pathLength="1" d="M300 170V96M290 104h20M292 112h16M300 96 210 70M300 104l70-18M300 104 386 116" stroke="#8a6a3b"/>
+<path class="draw" pathLength="1" d="M12 186c18-6 30 6 48 0s30-6 48 0 30 6 48 0 30-6 48 0 30 6 48 0 30-6 48 0 30 6 48 0 30-6 48 0"/>
+<path class="draw" pathLength="1" d="M40 202c18-5 30 5 48 0s30-5 48 0 30 5 48 0 30-5 48 0 30 5 48 0 30-5 48 0" stroke="#8a6a3b"/>
+<text x="200" y="232" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="6" fill="#8a6a3b" stroke="none">1855</text>
+</svg></div>
+  <canvas id="fx"></canvas>
+  <div class="hcopy">
+    <p data-i="tag"></p>
+    <h1 id="title"></h1>
+    <div class="sub" data-i="sub"></div>
+  </div>
+</div>
+<main>
+  <div class="finder">
+    <h2 data-i="find"></h2>
+    <div class="moods" id="moods"></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div id="menu"></div>
+</main>
+<footer>
+  <p><strong data-i="f1"></strong> <span data-i="f2"></span></p>
+  <p data-i="f3"></p>
+</footer>
+<button class="tray" id="tray"><span id="trayN">0</span><b data-i="mine"></b></button>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetIn"></div></div>
+<div class="waiter" id="waiter"><small data-i="forw"></small><ol id="wList"></ol><button class="btn main" id="wClose" data-i="close"></button></div>
+<script>
+{
+const D={"key": "telgrafhane", "photoIc": "cake", "photoAfter": 1, "allColor": "#1b1712", "T": {"tr": {"ribbon": "rslvssay konsept tasarımı · Telgrafhane 1855'in resmi menüsü değildir", "all": "Hepsi", "found": "{n} ürün", "add": "Listeye ekle", "added": "Listede", "remove": "Çıkar", "empty": "Listen henüz boş. Bir ürünün yanındaki + işaretine dokun.", "clear": "Listeyi temizle", "price": "Fiyat işletme tarafından eklenecek", "mine": "Seçimim", "forw": "Garsona göster", "close": "Kapat", "photoSlot": "Bu alana ürünün kendi fotoğrafı gelecek.", "visitT": "Ziyaret", "visitTab": "Ziyaret", "openNow": "Şu an açık", "closedNow": "Şu an kapalı", "f1": "Bu sayfa rslvssay tarafından hazırlanmış bir konsept çalışmasıdır.", "f3": "Görseller çizimdir. Gerçek sürümde ürün fotoğrafları mekânda çekilecek.", "tag": "Anadoluhisarı · 1855", "title": "Kahve & tatlı menüsü", "sub": "Hisar duvarlarının dibinde, Boğaz manzarasıyla. Seç, listene ekle, garsona tek dokunuşla göster.", "find": "Bugün canın ne çekiyor?", "f2": "Telgrafhane 1855'in resmi menüsü değildir. Ürün adları ve fiyatlar mekânın herkese açık QR menüsünden 29 Aralık 2026'da alındı, diğer bölümlerdeki ürünler örnektir.", "photoT": "Fotoğraflar burada parlayacak", "photoP": "Her ürün için aynı ışıkta, aynı açıdan çekilmiş fotoğraflar. Şu an çizimlerle gösteriliyor."}, "en": {"ribbon": "Concept design by rslvssay · not the official menu of Telgrafhane 1855", "all": "All", "found": "{n} items", "add": "Add to list", "added": "On your list", "remove": "Remove", "empty": "Your list is empty. Tap the + next to an item.", "clear": "Clear list", "price": "Price to be added by the venue", "mine": "My picks", "forw": "Show the waiter", "close": "Close", "photoSlot": "The item's own photo goes here.", "visitT": "Visit", "visitTab": "Visit", "openNow": "Open now", "closedNow": "Closed now", "f1": "This page is a concept design made by rslvssay.", "f3": "Images are illustrations. In the real version, product photos will be shot at the venue.", "tag": "Anadoluhisarı · since 1855", "title": "Coffee & dessert menu", "sub": "At the foot of the fortress walls, with a Bosphorus view. Pick, add to your list, show the waiter in one tap.", "find": "What are you in the mood for?", "f2": "It is not the official menu of Telgrafhane 1855. Item names and prices were taken from the venue's public QR menu on 29 December 2026; items in the other sections are examples.", "photoT": "Your photos will shine here", "photoP": "Every item shot in the same light and angle. Shown with drawings for now."}}, "moods": [["cik", "#5a3a2a", "Çikolatalı", "Chocolate"], ["mey", "#b3202c", "Meyveli", "Fruity"], ["fis", "#7a9a3a", "Fıstıklı", "Pistachio"], ["kah", "#8a6a3b", "Kahve", "Coffee"]], "cats": [{"id": "yilbasi", "n": ["Yılbaşı Özel", "New Year Special"], "short": ["Yılbaşı", "New Year"], "kind": "grid", "lead": ["Sadece bu kış", "This winter only"], "items": [{"id": "yp", "n": ["Parça Çikolatalı Yılbaşı Pastası", "Chocolate Chunk New Year Cake"], "d": ["Kışın en tatlı masası için", "For the sweetest table of the winter"], "ic": "cake", "m": ["cik"], "p": "590", "b": ["Yeni", "New"]}]}, {"id": "tatli", "n": ["Tatlı & Pasta", "Cakes & Desserts"], "short": ["Tatlılar", "Desserts"], "kind": "grid", "lead": ["Vitrindeki imza tatlılar", "Signature cakes from the counter"], "items": [{"id": "hat", "n": ["Hat Cake", "Hat Cake"], "d": ["Antep fıstığı unu, fıstıklı pralin, waffle kırıntısı ve vişne. Örme bere şeklinde.", "Pistachio flour, pistachio praline, waffle crumbs and sour cherry, shaped like a knitted hat."], "ic": "cake", "m": ["fis", "mey"], "p": "590"}, {"id": "sans", "n": ["San Sebastian", "San Sebastian"], "d": ["", ""], "ic": "slice", "m": [], "p": "590", "b": ["Popüler", "Popular"]}, {"id": "lotus", "n": ["Lotus Mono", "Lotus Mono"], "d": ["", ""], "ic": "cake", "m": [], "p": "590"}, {"id": "cherry", "n": ["Cherry Cake", "Cherry Cake"], "d": ["", ""], "ic": "cake", "m": ["mey"], "p": "590"}, {"id": "apple", "n": ["Apple Cake", "Apple Cake"], "d": ["", ""], "ic": "cake", "m": ["mey"], "p": "590", "b": ["Özel", "Special"]}, {"id": "pist", "n": ["Pistachio", "Pistachio"], "d": ["", ""], "ic": "cake", "m": ["fis"], "p": "590"}, {"id": "spheres", "n": ["Spheres Cake", "Spheres Cake"], "d": ["", ""], "ic": "cake", "m": [], "p": "580"}, {"id": "cloud", "n": ["Cloud Cake", "Cloud Cake"], "d": ["", ""], "ic": "cake", "m": [], "p": "580"}, {"id": "milka", "n": ["Milka Lotus", "Milka Lotus"], "d": ["", ""], "ic": "slice", "m": ["cik"], "p": "580"}]}, {"id": "turk", "n": ["Geleneksel Türk Kahvesi", "Traditional Turkish Coffee"], "short": ["Türk kahvesi", "Turkish coffee"], "kind": "grid", "lead": ["Her biri double olarak da hazırlanır", "Each one also comes as a double"], "items": [{"id": "tk", "n": ["Türk Kahvesi", "Turkish Coffee"], "d": ["Double: ₺360", "Double: ₺360"], "ic": "cup", "m": ["kah"], "p": "310"}, {"id": "dibek", "n": ["Dibek Kahvesi", "Dibek Coffee"], "d": ["Double: ₺370", "Double: ₺370"], "ic": "cup", "m": ["kah"], "p": "320"}, {"id": "men", "n": ["Menengiç Kahvesi", "Menengiç Coffee"], "d": ["Double: ₺370", "Double: ₺370"], "ic": "cup", "m": ["kah"], "p": "320"}, {"id": "damla", "n": ["Damla Sakızlı Türk Kahvesi", "Turkish Coffee with Mastic"], "d": ["Double: ₺370", "Double: ₺370"], "ic": "cup", "m": ["kah"], "p": "320"}]}, {"id": "espresso", "n": ["Espresso & 3. nesil", "Espresso & specialty"], "short": ["Espresso", "Espresso"], "kind": "rows", "lead": ["Örnek ürünler", "Sample items"], "items": [{"n": ["Espresso", "Espresso"], "d": ["", ""]}, {"n": ["Americano", "Americano"], "d": ["", ""]}, {"n": ["Latte", "Latte"], "d": ["", ""]}, {"n": ["Cappuccino", "Cappuccino"], "d": ["", ""]}, {"n": ["Flat White", "Flat White"], "d": ["", ""]}, {"n": ["Filtre kahve / V60", "Filter coffee / V60"], "d": ["Günün çekirdeği", "Bean of the day"]}]}, {"id": "cay", "n": ["Dünya çayları & bitki çayı", "World teas & herbal tea"], "short": ["Çaylar", "Teas"], "kind": "rows", "lead": ["Örnek ürünler", "Sample items"], "items": [{"n": ["Demlik çay", "Turkish tea pot"], "d": ["İnce belli bardakta", "In a tulip glass"]}, {"n": ["Earl Grey", "Earl Grey"], "d": ["", ""]}, {"n": ["Yeşil çay", "Green tea"], "d": ["", ""]}, {"n": ["Ihlamur", "Linden tea"], "d": ["", ""]}, {"n": ["Kış çayı", "Winter tea"], "d": ["Tarçın, karanfil, portakal", "Cinnamon, clove, orange"]}]}, {"id": "sicak", "n": ["Salep & sıcak çikolata", "Salep & hot chocolate"], "short": ["Salep", "Salep"], "kind": "rows", "items": [{"n": ["Salep", "Salep"], "d": ["Tarçınla", "With cinnamon"]}, {"n": ["Sıcak çikolata", "Hot chocolate"], "d": ["", ""]}]}, {"id": "soguk", "n": ["Soğuk içecekler", "Cold drinks"], "short": ["Soğuk", "Cold"], "kind": "rows", "lead": ["Menüdeki bölümler, örnek ürünlerle", "Sections from the menu, with sample items"], "items": [{"n": ["Ice Latte, Ice Americano", "Ice Latte, Ice Americano"], "d": ["", ""]}, {"n": ["Milkshake", "Milkshake"], "d": ["", ""]}, {"n": ["Frappe", "Frappe"], "d": ["", ""]}, {"n": ["Frozen", "Frozen"], "d": ["", ""]}, {"n": ["Moctail", "Mocktail"], "d": ["", ""]}, {"n": ["Limonata, portakal suyu", "Lemonade, orange juice"], "d": ["", ""]}, {"n": ["Karlıbağ Hardaliye", "Karlıbağ Hardaliye"], "d": ["Geleneksel üzüm içeceği", "Traditional grape drink"]}, {"n": ["Meşrubatlar", "Soft drinks"], "d": ["", ""]}]}, {"id": "atis", "n": ["Atıştırmalık", "Snacks"], "kind": "rows", "lead": ["Örnek ürünler", "Sample items"], "items": [{"n": ["Tost", "Toastie"], "d": ["", ""]}, {"n": ["Sandviç", "Sandwich"], "d": ["", ""]}]}], "hours": [[["Pazartesi – Perşembe", "Monday – Thursday"], "11:00 – 23:00"], [["Cuma – Cumartesi", "Friday – Saturday"], "11:00 – 00:00"], [["Pazar", "Sunday"], "11:00 – 23:00"]], "open": [["11:00", "23:00"], ["11:00", "23:00"], ["11:00", "23:00"], ["11:00", "23:00"], ["11:00", "23:00"], ["11:00", "00:00"], ["11:00", "00:00"]], "area": ["Anadoluhisarı, Beykoz · İstanbul", "Anadoluhisarı, Beykoz · Istanbul"], "handle": "@telgrafhane1855", "fx": {"puff": "rgba(120,98,72,1)", "puff0": "rgba(120,98,72,0)", "s0": "rgba(255,255,255,0)", "s1": "rgba(255,255,255,0)", "s2": "rgba(255,255,255,0)", "n": 8, "spark": 0, "r0": 22, "r1": 26, "amax": 0.09, "src": [0.5, 0.25]}};
+const IC={
+cake:'<path d="M4 20h16M5 20v-7h14v7M5 13c2.3 1.6 4.7-1.6 7 0s4.7-1.6 7 0M12 13V9.5M12 7.2c.9-.9.9-1.9 0-2.7-.9.8-.9 1.8 0 2.7z"/>',
+slice:'<path d="M3 17.5 20 11v8H3zM3 17.5 11.5 7.6c3.4.4 6.4 1.4 8.5 3.4M8 16v3M14 13.8V19"/>',
+cup:'<path d="M5.5 9h11l-1.4 7.4A2 2 0 0 1 13.1 18H8.9a2 2 0 0 1-2-1.6zM16.5 10.5h1.2a2.1 2.1 0 0 1 0 4.2h-1.6M3.5 20.5h15M9.5 6.5c0-1.1 1-1.1 1-2.2M12.5 6.5c0-1.1 1-1.1 1-2.2"/>',
+glass:'<path d="M6.5 4h11l-1.6 16.2H8.1zM7 9h10M13 4l2-2.5"/><circle cx="10.5" cy="13" r="1"/><circle cx="13" cy="16" r=".8"/>',
+tea:'<path d="M8 4h8c-.8 3.2-3 4.2-3 8s2.2 4.8 3 8H8c.8-3.2 3-4.2 3-8s-2.2-4.8-3-8zM6 20.5h12M9 8h6"/>',
+pot:'<path d="M6 10h11a5 5 0 0 1-5 9h-1a5 5 0 0 1-5-9zM17 12.5l3-2M9 10a2.5 2.5 0 0 1 5 0M11.5 6.5v1"/>',
+hookah:'<path d="M12 2.5v3M9 5.5h6l-1 3h-4zM12 8.5v4.5M7.8 21c-2.3-2.3-2-6.2 4.2-8 6.2 1.8 6.5 5.7 4.2 8zM15.8 14.2c2.4.2 4.3 1.6 5.2 3.8M10 3.5h4"/>',
+bowl:'<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM8 20h8M9 8c0-1.5 1.5-1.5 1.5-3M13.5 8c0-1.5 1.5-1.5 1.5-3"/>',
+skewer:'<path d="M3 21 21 3"/><rect x="6.5" y="12.5" width="4" height="4" rx="1" transform="rotate(-45 8.5 14.5)"/><rect x="10" y="9" width="4" height="4" rx="1" transform="rotate(-45 12 11)"/><rect x="13.5" y="5.5" width="4" height="4" rx="1" transform="rotate(-45 15.5 7.5)"/>',
+steak:'<path d="M4.5 12.5c-.3-4.2 3.7-7.4 8.6-6.6 4.3.7 6.9 3.6 6.3 7-.7 4.2-5.6 6.8-9.8 5.9-3.2-.7-4.9-3.1-5.1-6.3z"/><circle cx="11.5" cy="11.5" r="2.2"/><path d="M15 14.5c.8-.5 1.4-1.2 1.6-2"/>',
+plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M2 5v5M2 7.5h1.5M22 5v14"/>',
+egg:'<circle cx="12" cy="12" r="8.5"/><path d="M14 9.5a3 3 0 1 1-4.2 4.2A3 3 0 1 1 14 9.5z"/>',
+flame:'<path d="M12 2.8c1 4 5.2 5.2 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-3 2-4.2 2-6.2 1.1 1 2 2.1 2.1 3.3 1.1-2 1.4-4.2 1.1-7.3z"/>',
+leaf:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8-8"/>',
+moon:'<path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/>',
+cam:'<path d="M3.5 8h3.5l2-2.5h6L17 8h3.5v11h-17z"/><circle cx="12" cy="13.3" r="3.4"/>'
+};
+const ic=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.5}" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.plate}</svg>`;
+let L="tr",mood="all",pick=[];const K=D.key;
+try{L=localStorage.getItem(K+"-l")||"tr";pick=JSON.parse(localStorage.getItem(K+"-p")||"[]")}catch(e){}
+const $=id=>document.getElementById(id),ix=()=>L=="tr"?0:1,t=k=>D.T[L][k];
+const all=D.cats.flatMap(c=>c.items.map(x=>({...x,kind:c.kind}))),byId=id=>all.find(x=>x.id==id);
+pick=pick.filter(id=>byId(id));
+const save=()=>{try{localStorage.setItem(K+"-l",L);localStorage.setItem(K+"-p",JSON.stringify(pick))}catch(e){}};
+const pr=x=>x.p?`₺${x.p}`:"₺ —";
+const thumb=x=>`<div class="thumb">${ic(x.ic)}<span class="cam" title="${t("photoSlot")}">${ic("cam",2)}</span></div>`;
+const moodName=k=>{const m=D.moods.find(m=>m[0]==k);return m?m[L=="tr"?2:3]:k};
+const tagsH=x=>`<div class="tags">${x.b?`<em class="b">${x.b[ix()]}</em>`:""}${(x.m||[]).map(m=>`<em>${moodName(m)}</em>`).join("")}</div>`;
+function card(x){const i=ix(),on=pick.includes(x.id);
+ return `<div class="item" data-id="${x.id}" data-m="${(x.m||[]).join(" ")}" role="button" tabindex="0" aria-label="${x.n[i]}">${thumb(x)}<div class="info"><h3>${x.n[i]}</h3>${x.d&&x.d[i]?`<div class="notes">${x.d[i]}</div>`:""}${tagsH(x)}</div><div class="side"><span class="price"${x.p?"":` title="${t("price")}"`}>${pr(x)}</span><button class="add ${on?"on":""}" data-add="${x.id}" aria-label="${on?t("added"):t("add")}" aria-pressed="${on}">${on?"✓":"+"}</button></div></div>`}
+const rows=a=>`<div class="simple">${a.map(r=>`<div class="row"><div><h3>${r.n[ix()]}</h3>${r.d&&r.d[ix()]?`<p>${r.d[ix()]}</p>`:""}</div><span class="price"${r.p?"":` title="${t("price")}"`}>${pr(r)}</span></div>`).join("")}</div>`;
+function sec(c){const i=ix();return `<section class="cat" id="${c.id}"><h2>${c.n[i]}</h2>${c.lead&&c.lead[i]?`<p class="lead">${c.lead[i]}</p>`:""}${c.kind=="grid"?`<div class="grid">${c.items.map(card).join("")}</div>`:rows(c.items)}</section>`}
+function photo(){return `<div class="photo"><div class="ph">${ic("cam")}</div><div class="ph">${ic(D.photoIc)}</div><div class="ph">${ic("cam")}</div><div class="tx"><h2>${t("photoT")}</h2><p>${t("photoP")}</p></div></div>`}
+function openNow(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Istanbul"})),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+ const span=D.open[d],prev=D.open[(d+6)%7];const mm=s=>{const[h,mi]=s.split(":").map(Number);return h*60+mi};
+ const inSpan=(s,mins)=>{if(!s)return false;let a=mm(s[0]),b=mm(s[1]);if(b<=a)b+=1440;return mins>=a&&mins<b};
+ return inSpan(span,m)||inSpan(prev,m+1440)}
+function visit(){const i=ix(),o=openNow();
+ return `<div class="visit" id="visit"><span class="open"><b></b>${o?t("openNow"):t("closedNow")}</span><h2>${t("visitT")}</h2><dl>${D.hours.map(h=>`<dt>${h[0][i]}</dt><dd>${h[1]}</dd>`).join("")}</dl><div class="meta"><span>${D.area[i]}</span>${D.handle?`<span>Instagram: ${D.handle}</span>`:""}</div></div>`}
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=D.T[L][e.dataset.i];if(typeof v=="string")e.textContent=v});
+ $("lTR").setAttribute("aria-pressed",L=="tr");$("lEN").setAttribute("aria-pressed",L=="en");
+ $("title").innerHTML=t("title").split(" ").map((w,k)=>`<span style="animation-delay:${.15+k*.18}s">${w}</span>`).join(" ");
+ $("tabs").innerHTML=D.cats.map(c=>`<a href="#${c.id}" data-t="${c.id}">${c.short?c.short[ix()]:c.n[ix()]}</a>`).join("")+`<a href="#visit" data-t="visit">${t("visitTab")}</a>`;
+ $("moods").innerHTML=[["all",D.allColor,D.T.tr.all,D.T.en.all],...D.moods].map(([k,c,tr,en])=>`<button data-mood="${k}" aria-pressed="${k==mood}"><b style="background:${c}"></b>${L=="tr"?tr:en}</button>`).join("");
+ $("menu").innerHTML=D.cats.map((c,k)=>sec(c)+(k==D.photoAfter?photo():"")).join("")+visit();
+ applyMood();tray();observe();spy();
+}
+function applyMood(){let n=0;document.querySelectorAll(".item").forEach(e=>{const ok=mood=="all"||e.dataset.m.split(" ").includes(mood);e.classList.toggle("hide",!ok);if(ok)n++});$("count").textContent=t("found").replace("{n}",n)}
+let io;function observe(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".item").forEach((e,k)=>{e.style.transitionDelay=(k%4)*60+"ms";io.observe(e)})}
+let so;function spy(){so?.disconnect();so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".tabs a").forEach(a=>{const on=a.dataset.t==e.target.id;a.classList.toggle("on",on);if(on){const tb=$("tabs");tb.scrollTo({left:a.offsetLeft-tb.clientWidth/2+a.offsetWidth/2,behavior:"auto"})}})}}),{rootMargin:"-40% 0px -55% 0px"});document.querySelectorAll("section.cat,#visit").forEach(s=>so.observe(s))}
+function tray(){$("trayN").textContent=pick.length;$("tray").classList.toggle("show",pick.length>0)}
+function toggle(id){pick=pick.includes(id)?pick.filter(x=>x!=id):[...pick,id];save();
+ document.querySelectorAll(`[data-add="${id}"]`).forEach(b=>{const on=pick.includes(id);b.classList.toggle("on",on);b.textContent=on?"✓":"+";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?t("added"):t("add"))});tray();if($("sheet").classList.contains("open")&&$("sheet").dataset.v=="list")openList()}
+function openSheet(html,v){$("sheetIn").innerHTML=html;$("sheet").dataset.v=v;$("sheet").classList.add("open");$("bg").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open");$("bg").classList.remove("open")}
+function openItem(id){const x=byId(id),i=ix(),on=pick.includes(id);
+ openSheet(`<div class="big">${thumb(x)}<div><h2>${x.n[i]}</h2>${x.d&&x.d[i]?`<p>${x.d[i]}</p>`:""}</div></div>${tagsH(x)}<p style="margin-top:14px">${pr(x)}${x.p?"":" · "+t("price")}</p><p style="margin-top:6px;font-size:14px">${t("photoSlot")}</p><div class="btns"><button class="btn main" data-sheetadd="${id}">${on?t("remove"):t("add")}</button><button class="btn" data-close>${t("close")}</button></div>`,"item")}
+function openList(){const i=ix();
+ openSheet(`<h2>${t("mine")}</h2>${pick.length?`<ul>${pick.map(id=>`<li>${byId(id).n[i]}<button data-rm="${id}" aria-label="${t("remove")}">×</button></li>`).join("")}</ul>`:`<p style="margin:12px 0">${t("empty")}</p>`}<div class="btns">${pick.length?`<button class="btn main" id="toWaiter">${t("forw")}</button><button class="btn" id="clr">${t("clear")}</button>`:""}<button class="btn" data-close>${t("close")}</button></div>`,"list")}
+document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let el;
+ if(el=g("[data-add]")){e.stopPropagation();toggle(el.dataset.add);return}
+ if(el=g("[data-sheetadd]")){toggle(el.dataset.sheetadd);closeSheet();return}
+ if(el=g("[data-rm]")){toggle(el.dataset.rm);return}
+ if(el=g(".item")){openItem(el.dataset.id);return}
+ if(el=g("[data-mood]")){mood=el.dataset.mood;document.querySelectorAll("[data-mood]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mood==mood));applyMood();return}
+ if(g("[data-close]")||e.target.id=="bg"){closeSheet();return}
+ if(g("#tray")){openList();return}
+ if(g("#clr")){pick=[];save();document.querySelectorAll(".add.on").forEach(b=>{b.classList.remove("on");b.textContent="+"});tray();openList();return}
+ if(g("#toWaiter")){closeSheet();$("wList").innerHTML=pick.map(id=>`<li>${byId(id).n[0]}</li>`).join("");$("waiter").classList.add("open");return}
+ if(g("#wClose")){$("waiter").classList.remove("open");return}
+});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){closeSheet();$("waiter").classList.remove("open")}if((e.key=="Enter"||e.key==" ")&&e.target.classList?.contains("item")){e.preventDefault();openItem(e.target.dataset.id)}});
+$("lTR").onclick=()=>{L="tr";save();render()};$("lEN").onclick=()=>{L="en";save();render()};
+/* particles: sprites drawn once, ~30fps, paused when hidden */
+const F=D.fx,cv=$("fx"),cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,hero=document.querySelector(".hero");let W,Hh,P=[],run=true,last=0,raf=0;
+const sprite=(r,stops)=>{const c=document.createElement("canvas");c.width=c.height=r*2;const g=c.getContext("2d"),gr=g.createRadialGradient(r,r,0,r,r,r);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return c};
+const PUFF=sprite(64,[[0,F.puff],[1,F.puff0]]),SPK=sprite(10,[[0,F.s0],[.3,F.s1],[1,F.s2]]);
+const size=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*r;cv.height=Hh*r;cx.setTransform(r,0,0,r,0,0)};
+new ResizeObserver(size).observe(cv);size();
+const spawn=y=>{const em=Math.random()<F.spark;const x0=F.src?W*(F.src[0]+(Math.random()-.5)*F.src[1]):Math.random()*W;return{em,x:x0,y:y??Hh+20,r:em?4+Math.random()*5:F.r0+Math.random()*F.r1,vy:em?.7+Math.random()*1.5:.25+Math.random()*.55,vx:(Math.random()-.5)*.5,a:0,max:em?.9:F.amax*(.6+Math.random()*.8),ph:Math.random()*6}};
+for(let k=0;k<F.n;k++)P.push(spawn(Math.random()*Hh));
+function tick(ts){raf=0;if(!run)return;raf=requestAnimationFrame(tick);if(ts-last<32)return;last=ts;cx.clearRect(0,0,W,Hh);
+ for(const p of P){p.y-=p.vy;p.ph+=.02;p.x+=p.vx+Math.sin(p.ph)*.4;if(!p.em)p.r+=.12;p.a=Math.min(p.max,p.a+.008);if(p.y<Hh*.25)p.a*=.97;
+  cx.globalAlpha=p.a;cx.drawImage(p.em?SPK:PUFF,p.x-p.r,p.y-p.r,p.r*2,p.r*2);
+  if(p.y<-p.r||(p.a<.003&&p.y<Hh*.25))Object.assign(p,spawn())}
+ cx.globalAlpha=1}
+const go=()=>{run=!reduce&&!document.hidden&&!hero.classList.contains("off");if(run&&!raf)raf=requestAnimationFrame(tick)};
+new IntersectionObserver(es=>{hero.classList.toggle("off",!es[0].isIntersecting);go()}).observe(hero);
+document.addEventListener("visibilitychange",go);go();
+render();
+}
+</script>
+</body>
+</html>
