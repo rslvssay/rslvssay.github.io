@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köz nargile menüsü · konsept by rslvssay</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c09;--bg2:#1a120d;--card:#1e1510;--line:rgba(255,196,140,.13);--ember:#ff6a1f;--ember2:#ffb04a;--brass:#c9a25a;--ink:#f4e8da;--mute:#b9a593;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px;background:var(--bg)}
+body{color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ember2);outline-offset:3px;border-radius:10px}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+.ribbon{background:#2a1a10;color:var(--ember2);font-size:13px;text-align:center;padding:7px 14px;border-bottom:1px solid var(--line)}
+
+header{position:sticky;top:0;z-index:40;background:rgba(18,12,9,.97);border-bottom:1px solid var(--line);transform:translateZ(0)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+.logo{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.02em;line-height:1;display:flex;align-items:baseline;gap:8px}
+.logo i{font-style:normal;color:var(--ember)}
+.logo small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:500}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{min-width:44px;min-height:36px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ember);color:#1a0d05}
+.tabs{max-width:760px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);transition:.3s var(--ease)}
+.tabs a.on{color:var(--ink);border-color:var(--ember);background:rgba(255,106,31,.14)}
+
+.hero{position:relative;height:min(62vh,560px);min-height:400px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;animation:zoom 22s ease-in-out infinite alternate;will-change:transform;backface-visibility:hidden}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,9,.15) 0%,rgba(18,12,9,.35) 45%,var(--bg) 100%)}
+#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transform:translateZ(0)}
+.hero.off img{animation-play-state:paused}
+.hcopy{position:relative;z-index:2;max-width:760px;width:100%;margin:0 auto;padding:0 18px 26px}
+.hcopy p{color:var(--ember2);font-size:15px;font-weight:600}
+.hcopy h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,12vw,72px);line-height:1;margin:6px 0 10px}
+.hcopy h1 span{display:inline-block;opacity:0;transform:translateY(24px);filter:blur(8px);animation:up 1s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.hcopy .sub{color:var(--ink);opacity:.85;max-width:30em;font-size:16px}
+
+main{max-width:760px;margin:auto;padding:0 16px 120px}
+.finder{margin:8px 0 6px}
+.finder h2{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:10px}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;transition:.25s var(--ease)}
+.moods button b{width:10px;height:10px;border-radius:50%}
+.moods button[aria-pressed=true]{border-color:var(--ember);background:rgba(255,106,31,.16)}
+.count{color:var(--mute);font-size:14px;margin-top:10px;min-height:22px}
+
+section.cat{padding-top:30px}
+.cat>h2{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.05}
+.cat>p.lead{color:var(--mute);margin:4px 0 14px;font-size:15px}
+
+.grid{display:grid;gap:12px}
+.item{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(160deg,var(--card),#160f0b);border:1px solid var(--line);text-align:left;width:100%;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .3s}
+.item.in{opacity:1;transform:none}
+.item.hide{display:none}
+.item:active{border-color:rgba(255,106,31,.45)}
+.orb{position:relative;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),transparent 30%),radial-gradient(circle at 65% 70%,var(--c2),transparent 62%),radial-gradient(circle at 35% 55%,var(--c1),var(--c2) 75%);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 16px -6px var(--c1);overflow:visible}
+.orb:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.22),transparent 40%);animation:spin 7s linear infinite paused;will-change:transform;opacity:.7}
+@keyframes spin{to{transform:rotate(1turn)}}
+.orb i{position:absolute;left:50%;top:6px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,225,.45),rgba(255,240,225,0) 70%);opacity:0;animation:puff 4.2s ease-out infinite paused}
+.vis .orb:before,.vis .orb i,.sheet .orb:before,.sheet .orb i{animation-play-state:running}
+.orb i:nth-child(2){animation-delay:1.4s;left:38%}
+.orb i:nth-child(3){animation-delay:2.8s;left:60%}
+@keyframes puff{0%{transform:translate(-50%,0) scale(.4);opacity:0}25%{opacity:.8}100%{transform:translate(-50%,-46px) scale(2.2);opacity:0}}
+.info h3{font-size:17px;font-weight:700;line-height:1.25}
+.info .notes{color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.meter{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mute)}
+.meter span{display:flex;gap:3px}
+.meter span u{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.meter span u.f:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ember),var(--ember2));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.item.in .meter u.f:after,.sheet .meter u.f:after{transform:scaleX(1)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tags em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(201,162,90,.12);color:var(--brass)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.price{font-weight:700;color:var(--ember2);font-size:15px;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--ember2);transition:.25s var(--ease)}
+.add.on{background:var(--ember);color:#1a0d05;border-color:var(--ember)}
+
+.simple{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.row h3{font-size:16px;font-weight:600}
+.row p{font-size:14px;color:var(--mute)}
+.row .price{align-self:center}
+
+.band{position:relative;margin:36px -16px 0;min-height:300px;display:flex;align-items:flex-end;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;will-change:transform;backface-visibility:hidden}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(18,12,9,.2) 35%,rgba(18,12,9,.85) 100%)}
+.band div{position:relative;z-index:1;padding:26px 18px}
+.band h2{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.05}
+.band p{color:var(--ink);opacity:.85;max-width:28em}
+
+.match{margin-top:30px;padding:22px 18px;border-radius:22px;background:linear-gradient(135deg,#1f3a22,#122015);border:1px solid rgba(140,220,150,.18);position:relative;overflow:hidden}
+.match h2{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.05}
+.match p{opacity:.85;margin-top:6px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#ffd7d0;background:rgba(220,40,30,.25);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.live b{width:8px;height:8px;border-radius:50%;background:#ff3b2f;animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pitch{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:2px solid rgba(255,255,255,.08);border-radius:50%}
+
+footer{max-width:760px;margin:auto;padding:30px 16px 140px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer strong{color:var(--ink)}
+footer p+p{margin-top:8px}
+
+.tray{position:fixed;left:50%;bottom:18px;z-index:50;transform:translate(-50%,140%);transition:transform .5s var(--ease);min-height:52px;padding:0 22px;border-radius:999px;background:var(--ember);color:#1a0d05;font-weight:700;font-size:16px;box-shadow:0 8px 24px -8px rgba(255,106,31,.6);display:flex;align-items:center;gap:10px}
+.tray.show{transform:translate(-50%,0)}
+.tray span{background:#1a0d05;color:var(--ember2);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:760px;margin:auto;background:#1b130e;border-radius:26px 26px 0 0;border:1px solid var(--line);padding:10px 18px 26px;transform:translateY(105%);transition:transform .45s var(--ease);max-height:86vh;overflow:auto}
+.sheet.open{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 14px}
+.sheet h2{font-family:var(--serif);font-size:30px;font-weight:600}
+.sheet .big{display:flex;gap:16px;align-items:center;margin:6px 0 14px}
+.sheet .big .orb{width:96px;height:96px;flex:none}
+.sheet p{color:var(--mute)}
+.sheet ul{list-style:none;margin:12px 0}
+.sheet li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.sheet li button{min-width:44px;min-height:44px;color:var(--mute);font-size:20px}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:16px;font-weight:700;font-size:16px;border:1px solid var(--line)}
+.btn.main{background:var(--ember);color:#1a0d05;border-color:var(--ember)}
+
+.waiter{position:fixed;inset:0;z-index:80;background:#0c0806;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+.waiter.open{display:flex}
+.waiter small{color:var(--ember2);font-weight:700;font-size:15px}
+.waiter ol{list-style:none;display:grid;gap:10px}
+.waiter li{font-family:var(--serif);font-size:clamp(32px,9vw,54px);font-weight:600;line-height:1.05}
+.waiter .btn{padding:0 28px;margin-top:10px}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.item{opacity:1;transform:none}.hcopy h1 span{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="ribbon" data-i="ribbon">rslvssay konsept tasarımı · Köz'ün resmi menüsü değildir · tatlar ve fiyatlar örnektir</div>
+
+<header>
+  <div class="bar">
+    <div class="logo"><span>K<i>ö</i>z</span><small>Cafe &amp; Lounge</small></div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="lTR" aria-pressed="true">TR</button>
+      <button id="lEN" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<div class="hero">
+  <img src="hero.jpg" alt="">
+  <canvas id="smoke"></canvas>
+  <div class="hcopy">
+    <p data-i="tag">Nargile &amp; Keyif Dünyası</p>
+    <h1 id="title"></h1>
+    <div class="sub" data-i="sub">Tadını seç, sevdiklerini listene ekle, garsona tek dokunuşla göster.</div>
+  </div>
+</div>
+
+<main>
+  <div class="finder">
+    <h2 data-i="find">Bu akşam canın ne çekiyor?</h2>
+    <div class="moods" id="moods"></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div id="menu"></div>
+</main>
+
+<footer>
+  <p><strong data-i="f1">Bu sayfa rslvssay tarafından hazırlanmış bir konsept çalışmasıdır.</strong> <span data-i="f2">Köz Cafe &amp; Lounge'un resmi menüsü değildir. Tat isimleri ve karışımlar örnek olarak yazıldı, fiyat alanları işletme tarafından doldurulmak üzere boş bırakıldı.</span></p>
+  <p data-i="f3">Fotoğraflar atmosfer görselidir, mekânda çekilmemiştir.</p>
+  <p>Kavacık, Beykoz · İstanbul · @kozcafelounge</p>
+</footer>
+
+<button class="tray" id="tray"><span id="trayN">0</span><b data-i="mine">Seçimim</b></button>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetIn"></div></div>
+<div class="waiter" id="waiter"><small data-i="forw">Garsona göster</small><ol id="wList"></ol><button class="btn main" id="wClose" data-i="close">Kapat</button></div>
+
+<script>
+{
+const T={
+ tr:{ribbon:"rslvssay konsept tasarımı · Köz'ün resmi menüsü değildir · tatlar ve fiyatlar örnektir",tag:"Nargile & Keyif Dünyası",title:"Nargile menüsü",sub:"Tadını seç, sevdiklerini listene ekle, garsona tek dokunuşla göster.",find:"Bu akşam canın ne çekiyor?",f1:"Bu sayfa rslvssay tarafından hazırlanmış bir konsept çalışmasıdır.",f2:"Köz Cafe & Lounge'un resmi menüsü değildir. Tat isimleri ve karışımlar örnek olarak yazıldı, fiyat alanları işletme tarafından doldurulmak üzere boş bırakıldı.",f3:"Fotoğraflar atmosfer görselidir, mekânda çekilmemiştir.",mine:"Seçimim",forw:"Garsona göster",close:"Kapat",all:"Hepsi",fresh:"Ferah",fruit:"Meyveli",sweet:"Tatlı",strong:"Yoğun",found:n=>n+" tat",str:["","Çok hafif","Hafif","Orta","Sert","Çok sert"],add:"Listeye ekle",added:"Listede",remove:"Çıkar",empty:"Listen henüz boş. Bir tadın yanındaki + işaretine dokun.",mylist:"Seçimim",clear:"Listeyi temizle",price:"Fiyat işletme tarafından eklenecek",bandT:"Kararsız mısın?",bandP:"Ruh halini söyle, garsonun sana uygun kaseyi önersin. Buzlu hortum ve meyve kase ile her tat başka bir deneyime dönüşür.",matchT:"Maç gecesi",matchP:"Büyük maçları canlı izle. Nargileni hazırla, takımını seç, gerisini bize bırak.",live:"Canlı yayın",note:"Notlar"},
+ en:{ribbon:"Concept design by rslvssay · not Köz's official menu · flavours and prices are examples",tag:"A world of shisha & good times",title:"Shisha menu",sub:"Pick a flavour, add favourites to your list and show it to the waiter in one tap.",find:"What are you in the mood for tonight?",f1:"This page is a concept design made by rslvssay.",f2:"It is not the official menu of Köz Cafe & Lounge. Flavour names and blends are written as examples, and price slots are left empty for the venue to fill in.",f3:"Photos are mood images, not taken at the venue.",mine:"My picks",forw:"Show the waiter",close:"Close",all:"All",fresh:"Fresh",fruit:"Fruity",sweet:"Sweet",strong:"Bold",found:n=>n+" flavours",str:["","Very light","Light","Medium","Strong","Very strong"],add:"Add to list",added:"On your list",remove:"Remove",empty:"Your list is empty. Tap the + next to a flavour.",mylist:"My picks",clear:"Clear list",price:"Price to be added by the venue",bandT:"Can't decide?",bandP:"Tell the waiter your mood and they'll suggest the right bowl. An ice hose or a fruit bowl turns any flavour into something new.",matchT:"Match night",matchP:"Watch the big games live. Get your shisha ready, pick your team and leave the rest to us.",live:"Live",note:"Notes"}
+};
+const MOODS=[["all","#c9a25a"],["fresh","#5fd3c7"],["fruit","#ff5a6e"],["sweet","#e8b35a"],["strong","#a8552a"]];
+const H=[
+ {cat:"klasik",items:[
+  {id:"elma",n:["Çift Elma","Double Apple"],d:["Anason ve olgun elma, klasiklerin klasiği","Aniseed and ripe apple, the classic of classics"],s:3,m:["sweet","fruit"],c:["#d8342c","#6aa83a"]},
+  {id:"nane",n:["Nane","Mint"],d:["Serin, temiz, her tatla iyi anlaşır","Cool and clean, goes with everything"],s:2,m:["fresh"],c:["#3fd6a4","#0f6b55"]},
+  {id:"uzum",n:["Üzüm Nane","Grape Mint"],d:["Siyah üzüm ve ferah nane","Dark grape with a cool mint finish"],s:2,m:["fruit","fresh"],c:["#7a3dc8","#3fd6a4"]},
+  {id:"limon",n:["Limon Nane","Lemon Mint"],d:["Ekşimsi limon, buz gibi nane","Zesty lemon, icy mint"],s:2,m:["fresh","fruit"],c:["#f2dc3a","#3fbf8f"]},
+  {id:"karpuz",n:["Karpuz","Watermelon"],d:["Yaz akşamı gibi sulu ve hafif","Juicy and light, like a summer night"],s:1,m:["fruit"],c:["#ff4a64","#2f9a4a"]},
+  {id:"seftali",n:["Şeftali","Peach"],d:["Yumuşak, tatlı ve kadifemsi","Soft, sweet and velvety"],s:2,m:["fruit","sweet"],c:["#ffa06a","#ff6a55"]}
+ ]},
+ {cat:"karisim",items:[
+  {id:"gece",n:["Köz Gecesi","Köz Night"],d:["Böğürtlen, yaban mersini, buz","Blackberry, blueberry, ice"],s:3,m:["fruit","fresh"],c:["#3b2a9a","#c23a7a"]},
+  {id:"bogaz",n:["Boğaz Esintisi","Bosphorus Breeze"],d:["Kavun, nane, bir tutam limon","Melon, mint and a hint of lemon"],s:2,m:["fresh","fruit"],c:["#b9e86a","#40c8c0"]},
+  {id:"aksam",n:["Kavacık Akşamı","Kavacık Evening"],d:["Vanilya, karamel, tarçın","Vanilla, caramel, cinnamon"],s:3,m:["sweet"],c:["#e0a050","#7a3e1c"]},
+  {id:"derbi",n:["Derbi","Derby"],d:["Enerji içeceği ve buz, maç geceleri için","Energy drink and ice, made for match nights"],s:4,m:["fresh","strong"],c:["#2fa0ff","#d6ff3a"]},
+  {id:"tropik",n:["Tropik","Tropical"],d:["Mango, ananas, çarkıfelek","Mango, pineapple, passion fruit"],s:2,m:["fruit","sweet"],c:["#ffc12e","#ff7a2e"]}
+ ]},
+ {cat:"premium",items:[
+  {id:"koyu",n:["Koyu Çift Elma","Dark Double Apple"],d:["Koyu yaprak, derin ve uzun içim","Dark leaf, deep and long-lasting"],s:5,m:["strong","sweet"],c:["#8a1c18","#2b4a1a"]},
+  {id:"kahve",n:["Kahve & Kakule","Coffee & Cardamom"],d:["Türk kahvesi notaları, sıcak baharat","Turkish coffee notes, warm spice"],s:4,m:["strong","sweet"],c:["#6a3a1e","#c9a25a"]},
+  {id:"yasemin",n:["Yeşil Çay & Yasemin","Green Tea & Jasmine"],d:["Çiçeksi, zarif, hafif içim","Floral, elegant and light"],s:2,m:["fresh"],c:["#9fd86a","#f4f0d0"]}
+ ]}
+];
+const EXTRA=[[["Meyve kase","Fruit bowl"],["Ananas, greyfurt veya elma","Pineapple, grapefruit or apple"]],[["Buzlu hortum","Ice hose"],["Daha serin, daha yumuşak içim","Cooler, smoother draw"]],[["Hazneye buz ve meyve","Ice and fruit in the base"],["Görüntüsü de tadı kadar güzel","Looks as good as it tastes"]],[["Kase değişimi","Bowl refill"],["Aynı veya yeni bir tat","Same or a new flavour"]]];
+const DRINK=[[["Türk çayı","Turkish tea"],["İnce belli bardakta","In a tulip glass"]],[["Türk kahvesi","Turkish coffee"],["Sade, orta veya şekerli","Plain, medium or sweet"]],[["Espresso, latte, cappuccino","Espresso, latte, cappuccino"],["",""]],[["Ev yapımı limonata","Homemade lemonade"],["Naneli ya da çilekli","With mint or strawberry"]],[["Soğuk içecekler","Soft drinks"],["",""]]];
+const FOOD=[[["Hamburger","Burger"],["Özel sos ile","With the house sauce"]],[["Makarna","Pasta"],["İtalyan usulü","Italian style"]],[["Atıştırmalık tabağı","Snack platter"],["Maç için paylaşmalık","To share during the match"]]];
+const CATS=[["klasik",["Klasik","Classics"],["Herkesin bildiği, herkesin sevdiği tatlar","The flavours everyone knows and loves"]],["karisim",["Köz karışımları","Köz blends"],["Örnek imza karışımlar","Sample signature blends"]],["premium",["Premium","Premium"],["Daha yoğun yapraklar, daha uzun içim","Richer leaf, longer sessions"]],["ekstra",["Kase & ekstra","Bowls & extras"],["Nargileni kendine göre yap","Make your shisha your own"]],["icecek",["İçecekler","Drinks"],["",""]],["mutfak",["Mutfak","Kitchen"],["",""]]];
+
+let L="tr",mood="all",pick=[];
+try{L=localStorage.getItem("koz-l")||"tr";pick=JSON.parse(localStorage.getItem("koz-p")||"[]")}catch(e){}
+const $=id=>document.getElementById(id),ix=()=>L=="tr"?0:1,t=k=>T[L][k];
+const all=H.flatMap(g=>g.items),byId=id=>all.find(x=>x.id==id);
+const save=()=>{try{localStorage.setItem("koz-l",L);localStorage.setItem("koz-p",JSON.stringify(pick))}catch(e){}};
+const orb=c=>`<div class="orb" style="--c1:${c[0]};--c2:${c[1]}"><i></i><i></i><i></i></div>`;
+const meter=s=>`<div class="meter"><span>${[1,2,3,4,5].map(i=>`<u class="${i<=s?"f":""}" style="transition-delay:${i*70}ms"></u>`).join("")}</span>${t("str")[s]}</div>`;
+
+function card(x){const i=ix(),on=pick.includes(x.id);
+ return `<div class="item" data-id="${x.id}" data-m="${x.m.join(" ")}" role="button" tabindex="0" aria-label="${x.n[i]}">${orb(x.c)}<div class="info"><h3>${x.n[i]}</h3><div class="notes">${x.d[i]}</div>${meter(x.s)}<div class="tags">${x.m.map(m=>`<em>${t(m)}</em>`).join("")}</div></div><div class="side"><span class="price" title="${t("price")}">₺ —</span><button class="add ${on?"on":""}" data-add="${x.id}" aria-label="${on?t("added"):t("add")}" aria-pressed="${on}">${on?"✓":"+"}</button></div></div>`}
+const rows=a=>`<div class="simple">${a.map(r=>`<div class="row"><div><h3>${r[0][ix()]}</h3>${r[1][ix()]?`<p>${r[1][ix()]}</p>`:""}</div><span class="price" title="${t("price")}">₺ —</span></div>`).join("")}</div>`;
+function sec(id,body){const c=CATS.find(c=>c[0]==id),i=ix();return `<section class="cat" id="${id}"><h2>${c[1][i]}</h2>${c[2][i]?`<p class="lead">${c[2][i]}</p>`:""}${body}</section>`}
+
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=T[L][e.dataset.i];if(typeof v=="string")e.textContent=v});
+ $("lTR").setAttribute("aria-pressed",L=="tr");$("lEN").setAttribute("aria-pressed",L=="en");
+ $("title").innerHTML=t("title").split(" ").map((w,k)=>`<span style="animation-delay:${.15+k*.18}s">${w}</span>`).join(" ");
+ $("tabs").innerHTML=CATS.map(c=>`<a href="#${c[0]}" data-t="${c[0]}">${c[1][ix()]}</a>`).join("");
+ $("moods").innerHTML=MOODS.map(([k,c])=>`<button data-mood="${k}" aria-pressed="${k==mood}"><b style="background:${c}"></b>${t(k)}</button>`).join("");
+ const i=ix();
+ $("menu").innerHTML=H.map(g=>sec(g.cat,`<div class="grid">${g.items.map(card).join("")}</div>`)).join("")
+  +`<div class="band"><img src="nargile.jpg" alt="" id="bandImg"><div><h2>${t("bandT")}</h2><p>${t("bandP")}</p></div></div>`
+  +sec("ekstra",rows(EXTRA))
+  +`<div class="match"><div class="pitch"></div><div class="live"><b></b>${t("live")}</div><h2>${t("matchT")}</h2><p>${t("matchP")}</p></div>`
+  +sec("icecek",rows(DRINK))+sec("mutfak",rows(FOOD));
+ applyMood();tray();observe();spy();
+}
+
+function applyMood(){let n=0;document.querySelectorAll(".item").forEach(e=>{const ok=mood=="all"||e.dataset.m.split(" ").includes(mood);e.classList.toggle("hide",!ok);if(ok)n++});$("count").textContent=t("found")(n)}
+
+let io;function observe(){io?.disconnect();vo.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll(".item").forEach((e,k)=>{e.style.transitionDelay=(k%4)*60+"ms";io.observe(e);vo.observe(e)})}
+const vo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("vis",e.isIntersecting)),{rootMargin:"40px 0px"});
+
+let so;function spy(){so?.disconnect();so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".tabs a").forEach(a=>{const on=a.dataset.t==e.target.id;a.classList.toggle("on",on);if(on){const tb=$("tabs");tb.scrollTo({left:a.offsetLeft-tb.clientWidth/2+a.offsetWidth/2,behavior:"auto"})}})}}),{rootMargin:"-40% 0px -55% 0px"});document.querySelectorAll("section.cat").forEach(s=>so.observe(s))}
+
+function tray(){$("trayN").textContent=pick.length;$("tray").classList.toggle("show",pick.length>0)}
+function toggle(id){pick=pick.includes(id)?pick.filter(x=>x!=id):[...pick,id];save();
+ document.querySelectorAll(`[data-add="${id}"]`).forEach(b=>{const on=pick.includes(id);b.classList.toggle("on",on);b.textContent=on?"✓":"+";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?t("added"):t("add"))});tray();if($("sheet").classList.contains("open")&&$("sheet").dataset.v=="list")openList()}
+
+function openSheet(html,v){$("sheetIn").innerHTML=html;$("sheet").dataset.v=v;$("sheet").classList.add("open");$("bg").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open");$("bg").classList.remove("open")}
+function openItem(id){const x=byId(id),i=ix(),on=pick.includes(id);
+ openSheet(`<div class="big">${orb(x.c)}<div><h2>${x.n[i]}</h2><p>${x.d[i]}</p></div></div>${meter(x.s).replace('class="meter"','class="meter" style="font-size:14px"')}<div class="tags" style="margin-top:12px">${x.m.map(m=>`<em>${t(m)}</em>`).join("")}</div><p style="margin-top:14px">₺ — · ${t("price")}</p><div class="btns"><button class="btn main" data-sheetadd="${id}">${on?t("remove"):t("add")}</button><button class="btn" data-close>${t("close")}</button></div>`,"item");
+}
+function openList(){const i=ix();
+ openSheet(`<h2>${t("mylist")}</h2>${pick.length?`<ul>${pick.map(id=>`<li>${byId(id).n[i]}<button data-rm="${id}" aria-label="${t("remove")}">×</button></li>`).join("")}</ul>`:`<p style="margin:12px 0">${t("empty")}</p>`}<div class="btns">${pick.length?`<button class="btn main" id="toWaiter">${t("forw")}</button><button class="btn" id="clr">${t("clear")}</button>`:""}<button class="btn" data-close>${t("close")}</button></div>`,"list")}
+
+document.addEventListener("click",e=>{const g=e.target.closest.bind(e.target);let el;
+ if(el=g("[data-add]")){e.stopPropagation();toggle(el.dataset.add);return}
+ if(el=g("[data-sheetadd]")){toggle(el.dataset.sheetadd);closeSheet();return}
+ if(el=g("[data-rm]")){toggle(el.dataset.rm);return}
+ if(el=g(".item")){openItem(el.dataset.id);return}
+ if(el=g("[data-mood]")){mood=el.dataset.mood;document.querySelectorAll("[data-mood]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mood==mood));applyMood();return}
+ if(g("[data-close]")||e.target.id=="bg"){closeSheet();return}
+ if(g("#tray")){openList();return}
+ if(g("#clr")){pick=[];save();document.querySelectorAll(".add.on").forEach(b=>{b.classList.remove("on");b.textContent="+"});tray();openList();return}
+ if(g("#toWaiter")){closeSheet();$("wList").innerHTML=pick.map(id=>`<li>${byId(id).n[0]}</li>`).join("");$("waiter").classList.add("open");return}
+ if(g("#wClose")){$("waiter").classList.remove("open");return}
+});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){closeSheet();$("waiter").classList.remove("open")}if((e.key=="Enter"||e.key==" ")&&e.target.classList?.contains("item")){e.preventDefault();openItem(e.target.dataset.id)}});
+$("lTR").onclick=()=>{L="tr";save();render()};$("lEN").onclick=()=>{L="en";save();render()};
+
+let pq=0;addEventListener("scroll",()=>{if(pq)return;pq=requestAnimationFrame(()=>{pq=0;const b=$("bandImg");if(!b)return;const r=b.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)b.style.transform=`translate3d(0,${(r.top/innerHeight)*-14}%,0)`})},{passive:true});
+
+/* smoke + embers: sprites drawn once, few particles, ~30fps, paused when hidden */
+const cv=$("smoke"),cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,hero=document.querySelector(".hero");let W,Hh,P=[],run=true,last=0,raf=0;
+const sprite=(r,stops)=>{const c=document.createElement("canvas");c.width=c.height=r*2;const g=c.getContext("2d"),gr=g.createRadialGradient(r,r,0,r,r,r);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return c};
+const PUFF=sprite(64,[[0,"rgba(245,232,218,1)"],[1,"rgba(245,232,218,0)"]]),EMB=sprite(10,[[0,"rgba(255,220,150,1)"],[.3,"rgba(255,140,50,.9)"],[1,"rgba(255,106,31,0)"]]);
+const size=()=>{W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W;cv.height=Hh};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const spawn=y=>{const em=Math.random()<.4;return{em,x:Math.random()*W,y:y??Hh+20,r:em?5+Math.random()*5:40+Math.random()*60,vy:em?.8+Math.random()*1.6:.3+Math.random()*.6,vx:(Math.random()-.5)*.5,a:0,max:em?.9:.08+Math.random()*.06,ph:Math.random()*6}};
+for(let k=0;k<16;k++)P.push(spawn(Math.random()*Hh));
+function tick(ts){raf=0;if(!run)return;raf=requestAnimationFrame(tick);if(ts-last<32)return;last=ts;cx.clearRect(0,0,W,Hh);
+ for(const p of P){p.y-=p.vy;p.ph+=.02;p.x+=p.vx+Math.sin(p.ph)*.4;if(!p.em)p.r+=.12;p.a=Math.min(p.max,p.a+.008);if(p.y<Hh*.2)p.a*=.97;
+  cx.globalAlpha=p.a;const img=p.em?EMB:PUFF;cx.drawImage(img,p.x-p.r,p.y-p.r,p.r*2,p.r*2);
+  if(p.y<-p.r||(p.a<.003&&p.y<Hh*.2))Object.assign(p,spawn())}
+ cx.globalAlpha=1}
+const go=()=>{run=!reduce&&!document.hidden&&!hero.classList.contains("off");if(run&&!raf)raf=requestAnimationFrame(tick)};
+new IntersectionObserver(es=>{hero.classList.toggle("off",!es[0].isIntersecting);go()}).observe(hero);
+document.addEventListener("visibilitychange",go);go();
+
+render();
+}
+</script>
+</body>
+</html>
