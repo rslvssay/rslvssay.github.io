@@ -22,10 +22,10 @@ button:focus-visible{outline:2px solid var(--brassl);outline-offset:3px;border-r
 .stage{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0 18px;
  background:radial-gradient(ellipse at 50% 6%,#2a2623,#141212 45%,#0b0a0a 85%)}
 .lampglow{position:absolute;left:50%;top:-40px;width:120vw;height:70svh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,226,170,.10),transparent 60%);pointer-events:none}
-.table{position:relative;width:min(90vw,430px);aspect-ratio:1/1.48;max-height:calc(100svh - 190px);max-width:calc((100svh - 190px)/1.48);border-radius:26px;padding:6.5%;
+.table{position:relative;width:min(90vw,430px);aspect-ratio:1/1.48;max-height:calc(100svh - 190px);max-width:calc((100svh - 190px)/1.48);border-radius:26px;
  background:linear-gradient(160deg,#2b1c14,#120b07);box-shadow:0 30px 50px -20px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.08)}
-.table:before{content:"";position:absolute;inset:4.2%;border-radius:16px;background:#14221c}
-.cloth{position:relative;width:100%;height:100%;border-radius:8px;overflow:visible;
+.table:before{content:"";position:absolute;left:4.2%;right:4.2%;top:2.84%;bottom:2.84%;border-radius:16px;background:#14221c}
+.cloth{position:absolute;left:6.5%;right:6.5%;top:4.4%;bottom:4.4%;border-radius:8px;overflow:visible;
  background:radial-gradient(ellipse at 50% 32%,#2f5246,#1d362e 58%,#12231d)}
 .cloth:after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:.25;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
 .dia{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--brassl);opacity:.8}
@@ -212,13 +212,36 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 .rules li:before{content:counter(r);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--brass);color:var(--brassl);font:400 16px/1 var(--serif)}
 .tno{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-weight:600}
 .tno input{width:84px;height:44px;border-radius:10px;border:1px solid rgba(239,231,216,.18);text-align:center;font:400 22px/1 var(--serif);background:#1d1a18}
+
+@media(min-width:1000px){
+ .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;max-width:1200px;margin:0 auto;padding:16px 40px 0}
+ .stage{padding:28px 0 18px;background:none}
+ body{background:radial-gradient(ellipse at 28% 10%,#2a2623,#141212 40%,#0b0a0a 80%) fixed}
+ .table{width:min(40vw,520px);max-height:calc(100svh - 250px);max-width:calc((100svh - 250px)/1.48)}
+ .copy{padding:0;margin:0}
+ .copy h1{font-size:clamp(64px,6vw,96px)}
+ .copy .sub{font-size:18px}
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1200px;margin:0 auto;padding:0 40px}
+ .duo .sec{max-width:none;margin-top:72px;padding:0}
+ .tv,.visit{max-width:1200px;padding:0 40px}
+ .tv{margin-top:64px}
+ footer{max-width:1200px;padding-left:40px;padding-right:40px}
+ .cuebar{left:50%;right:auto;bottom:14px;width:560px;transform:translateX(-50%);padding:10px 16px 12px;border-radius:18px;background:rgba(11,10,10,.88);backdrop-filter:blur(8px);border:1px solid rgba(184,154,94,.22)}
+ .lampglow{display:none}
+ .drawer,.sheet{left:auto;right:24px;top:24px;bottom:24px;width:440px;height:auto;margin:0;border-radius:22px;transform:translateX(calc(100% + 40px))}
+ .drawer.open,.sheet.open{transform:none}
+ .drawer .rail{border-radius:22px 22px 0 0}
+ .grab{display:none}
+ .sheet{bottom:auto;max-height:calc(100vh - 48px);overflow:auto}
+ .ball{cursor:pointer}.ball:hover{filter:brightness(1.12)}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.ball{transform:scale(1)}.ball em{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#fbf3e4;color:#141414;font:700 13px/1 var(--sans);font-style:normal;display:grid;place-items:center}
 .ball span{opacity:1}.it{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="ribbon" data-i="ribbon"></div>
-<section class="stage" aria-label="Efendy Bilardo">
+<div class="hero"><section class="stage" aria-label="Efendy Bilardo">
   <div class="lampglow"></div>
   <div class="table" id="table">
     <div class="plate">Efendy<small>BİLARDO</small></div>
@@ -235,7 +258,7 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
   <p class="tag" data-i="tag"></p>
   <h1 data-i="title"></h1>
   <p class="sub" data-i="sub"></p>
-</div>
+</div></div><div class="duo">
 
 <section class="sec" id="salon">
   <p class="kick" data-i="salK"></p><h2 data-i="salT"></h2><p class="lede" data-i="salP"></p>
@@ -253,7 +276,7 @@ body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
   </div>
   <ol class="rules"><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li></ol>
 </section>
-<section class="tv"><div class="card"><h2 data-i="tvT"></h2><p data-i="tvP"></p><ul><li><span data-i="tv1"></span><small>FOX</small></li><li><span data-i="tv2"></span><small>beIN CONNECT</small></li></ul></div></section>
+</div><section class="tv"><div class="card"><h2 data-i="tvT"></h2><p data-i="tvP"></p><ul><li><span data-i="tv1"></span><small>FOX</small></li><li><span data-i="tv2"></span><small>beIN CONNECT</small></li></ul></div></section>
 <section class="visit"><div class="card" id="visit"></div></section>
 <footer><p><strong data-i="f1"></strong> <span data-i="f2"></span></p><p data-i="f3"></p></footer>
 <div class="cuebar"><button class="cuebtn" id="cuebtn"><em data-i="pull"></em><span class="stick"></span><span class="tip"></span></button></div>
